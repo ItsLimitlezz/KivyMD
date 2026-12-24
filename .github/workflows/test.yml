@@ -73,6 +73,9 @@ jobs:
     - name: Install KivyMD
       run: python -m pip install -e .
 
+    - name: Check that Cairo is not installed
+      run: python -c "import importlib.util as u, materialshapes; assert u.find_spec('cairo') is None; print('no cairo;', materialshapes.__file__)"
+
     - name: Test
       run: python -m pytest kivymd/tests --timeout=300 --cov=kivymd --cov-report=term
 
