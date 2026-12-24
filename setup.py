@@ -133,7 +133,7 @@ if __name__ == "__main__":
             "kivy>=2.3.0",
             "pillow",
             "materialyoucolor>=3.0.3",
-            "materialshapes>=0.3",
+            "materialshapes @ git+https://github.com/ItsLimitlezz/materialshapes-python@7f3d883f680dccc424d4521b4a739c91e4c1a01c",
             "asynckivy>=0.6,<0.7",
         ],
         setup_requires=[],

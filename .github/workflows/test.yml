@@ -16,7 +16,7 @@ jobs:
 
   # Test job. Runs pytest on Ubuntu, MacOS and Windows, uploads coverage report
   test:
-    name: Test [${{ matrix.python-version }} | Kivy ${{ matrix.kivy-version }} | ${{ matrix.os }} ${{ matrix.architecture }}]
+    name: Test [${{ matrix.backend }} | ${{ matrix.python-version }} | Kivy ${{ matrix.kivy-version }} | ${{ matrix.os }} ${{ matrix.architecture }}]
     strategy:
       fail-fast: false
       matrix:
@@ -24,6 +24,7 @@ jobs:
         python-version: ['3.13']
         architecture: [x64]
         kivy-version: [2.3.1]
+        backend: [thorvg, cairo, pillow]
     runs-on: ${{ matrix.os }}
     env:
       PYTHONUNBUFFERED: 1
@@ -72,6 +73,36 @@ jobs:
 
     - name: Install KivyMD
       run: python -m pip install -e .
+
+    - name: Install the raster backend
+      if: matrix.backend != 'pillow'
+      run: python -m pip install "materialshapes[${{ matrix.backend }}] @ git+https://github.com/ItsLimitlezz/materialshapes-python@7f3d883f680dccc424d4521b4a739c91e4c1a01c"
+
+    - name: Check which backend is used
+      shell: bash
+      run: |
+        python - <<'PY'
+        import hashlib, platform, sys, time
+        from materialshapes import MaterialShapes
+        from materialshapes.raster import BACKENDS, get_backend
+        from materialshapes.utils import path_from_rounded_polygon
+        used = type(get_backend()).__name__
+        print("used:", used, "|", platform.platform(), platform.machine(), sys.version.split()[0])
+        for name in BACKENDS:
+            try:
+                backend = get_backend(name)
+            except (ImportError, OSError) as error:
+                print(name, "->", type(error).__name__, error)
+                continue
+            digest, start, count = hashlib.sha256(), time.perf_counter(), 0
+            for size in (24, 48, 144, 600):
+                for shape in MaterialShapes().all.values():
+                    mask = backend.mask(lambda ctx: path_from_rounded_polygon(ctx, shape), (size + 10, size + 6), (5, 3), size)
+                    digest.update(mask.tobytes())
+                    count += 1
+            print(name, "->", count, "shapes", digest.hexdigest()[:12], "%.2f ms each" % ((time.perf_counter() - start) / count * 1000))
+        assert used.lower() == "${{ matrix.backend }}", used
+        PY
 
     - name: Test
       run: python -m pytest kivymd/tests --timeout=300 --cov=kivymd --cov-report=term
