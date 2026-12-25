@@ -1,0 +1,61 @@
+name: Try packaging
+on:
+  push:
+    branches: [try/packaging]
+jobs:
+  pack:
+    name: ${{ matrix.os }} | ${{ matrix.kivymd }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        kivymd: [2.0.0, master, fix]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    env:
+      PYTHONUNBUFFERED: 1
+      KIVY_NO_ARGS: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+          architecture: x64
+      - name: Cache MacOS deps
+        uses: actions/cache@v4
+        if: startswith(matrix.os, 'macos')
+        with:
+          path: macos-cache
+          key: ${{ runner.OS }}-deps-${{ hashFiles('.ci/macos_versions.sh') }}
+      - name: Cache MacOS gst-devel deps
+        uses: actions/cache@v4
+        if: startswith(matrix.os, 'macos')
+        with:
+          path: macos-cache-gst-devel
+          key: gst-devel-${{ runner.OS }}-deps-gst-devel-${{ hashFiles('.ci/macos_versions.sh') }}
+      - if: startswith(matrix.os, 'ubuntu')
+        env: {KIVY_VERSION: 2.3.1}
+        run: .ci/ubuntu_dependencies.sh
+      - if: startswith(matrix.os, 'macos')
+        env: {KIVY_VERSION: 2.3.1}
+        run: .ci/macos_dependencies.sh
+      - if: startswith(matrix.os, 'windows')
+        env: {KIVY_VERSION: 2.3.1}
+        run: .ci\windows_dependencies.ps1
+      - name: Install KivyMD
+        shell: bash
+        run: |
+          case "${{ matrix.kivymd }}" in
+            2.0.0) python -m pip install kivymd==2.0.0;;
+            master) python -m pip install "https://github.com/kivymd/KivyMD/archive/764f1d8.zip";;
+            fix) python -m pip install "https://github.com/ItsLimitlezz/KivyMD/archive/6dedc051fcf93e2a4d2ffbf6f4d9eedfa1ef6456.zip";;
+          esac
+          rm -rf kivymd
+      - name: Kivy first
+        if: always()
+        shell: bash
+        run: bash .github/try/run.sh kivy_first
+      - name: KivyMD first
+        if: always()
+        shell: bash
+        run: bash .github/try/run.sh kivymd_first
