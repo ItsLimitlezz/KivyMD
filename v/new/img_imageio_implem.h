@@ -24,4 +24,4 @@ class KivyImageIOProvider {
         void load_supported_source_extensions();
 };
 
-bool kivy_imageio_is_animated(CGImageSourceRef source);
+bool kivy_imageio_is_animation_format(CGImageSourceRef source);

@@ -159,7 +159,7 @@ cdef extern from "img_imageio_implem.mm":
         KivyImageIOProvider()
         KivyImageIOProviderSupportedExtensionList* supported_source_image_extensions
 
-    bool kivy_imageio_is_animated(CGImageSourceRef source) nogil
+    bool kivy_imageio_is_animation_format(CGImageSourceRef source) nogil
 
 
 def load_image_data(bytes _url, bytes _data=None):
@@ -173,7 +173,7 @@ def load_image_data(bytes _url, bytes _data=None):
     frames = []
     # Other formats also have files with many images, but those are pages
     # (tiff) or sizes (ico).
-    if kivy_imageio_is_animated(source):
+    if kivy_imageio_is_animation_format(source):
         count = CGImageSourceGetCount(source)
     try:
         for index in range(count):
@@ -259,6 +259,8 @@ cdef bool c_is_drawn(
         CGImageRef image, const char *pixels, size_t length) noexcept nogil:
     # ImageIO also returns an image for a damaged frame, but doesn't draw
     # anything then. A transparent frame looks the same, but its data exists.
+    if pixels == NULL:
+        return False
     if pixels[0] != 0 or memcmp(pixels, pixels + 1, length - 1) != 0:
         return True
     cdef CFDataRef data = CGDataProviderCopyData(CGImageGetDataProvider(image))

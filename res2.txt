@@ -1,0 +1,62 @@
+completed failure attempt 1 https://github.com/ItsLimitlezz/KivyMD/actions/runs/52220993241
+mac (macos-15-intel): completed success 161486623719
+mac (macos-26): completed cancelled 161486624121
+== 161486623719 Image: macos-15
+  mirror: https://raw.githubusercontent.com/actions/python-versions/main
+	2   Foundation                          0x00007ff810a658da -[NSConcreteFileHandle readDataUpToLength:error:] + 0
+R kivy 3.0.0.dev0 ec55c9bb130ecf1c3ec34846d029d2a046cfe9fd 20261228 Pillow 13.0.0
+R BUILD FAILED v/split
+img_imageio.cpp:5056:21: error: assigning to 'CGImageRef' (aka 'CGImage *') from incompatible type 'void *'
+img_imageio.cpp:5146:5: error: no matching function for call to 'CGContextSetBlendMode'
+2 errors generated.
+error: Command '['clang++', '-fno-strict-overflow', '-Wsign-compare', '-Wunreachable-code', '-fno-common', '-dynamic', '-DNDEBUG', '-g', '-O3', '-Wall', '-arch', 'arm64', '-arch', 'x86_64', '-I/Users/runner/work/KivyMD/KivyMD/n/include', '-I/Library/Frameworks/Python.framework/Versions/3.13/include/python3.13', '-c', 'img_imageio.cpp', '-o', 'build/temp.macosx-10.13-universal2-cpython-313/img_imageio.o', '-ObjC++']' 
+R built:       10 of       11
+R new: 20 passed, 45 deselected in 0.41s exit code 0  
+R new, empty files:  exit code 0
+R split: 4 passed, 16 skipped, 45 deselected in 0.42s exit code 0  
+R split, empty files:  exit code 0
+R m1-first-only: 8 failed, 12 passed, 45 deselected in 0.75s exit code 1  test_animated_image[file-gif] test_animated_image[file-webp] test_animated_image[memory-gif] test_animated_image[memory-webp] test_damaged_last_frame[file-gif] test_damaged_last_frame[file-webp] test_damaged_last_frame[memory-gif] test_damaged_last_frame[memory-webp] 
+R m1-first-only, empty files:  exit code 0
+R m2-any-format: 4 failed, 16 passed, 45 deselected in 0.41s exit code 1  test_pages_are_not_frames[file] test_pages_are_not_frames[memory] test_sizes_are_not_frames[file] test_sizes_are_not_frames[memory] 
+R m2-any-format, empty files:  exit code 0
+R m3-no-gif: 4 failed, 16 passed, 45 deselected in 0.47s exit code 1  test_animated_image[file-gif] test_animated_image[memory-gif] test_damaged_last_frame[file-gif] test_damaged_last_frame[memory-gif] 
+R m3-no-gif, empty files:  exit code 0
+R m4-no-webp: 4 failed, 16 passed, 45 deselected in 0.56s exit code 1  test_animated_image[file-webp] test_animated_image[memory-webp] test_damaged_last_frame[file-webp] test_damaged_last_frame[memory-webp] 
+R m4-no-webp, empty files:  exit code 0
+R m5-no-check: 2 failed, 18 passed, 45 deselected in 0.40s exit code 1  test_damaged_last_frame[file-webp] test_damaged_last_frame[memory-webp] 
+R m5-no-check, empty files:  exit code 0
+R m6-empty: 20 passed, 45 deselected in 0.32s exit code 0  
+R m6-empty, empty files:  exit code 1
+R m7-index: 8 failed, 12 passed, 45 deselected in 2.55s exit code 1  test_animated_image[file-gif] test_animated_image[file-webp] test_animated_image[memory-gif] test_animated_image[memory-webp] test_damaged_last_frame[file-gif] test_damaged_last_frame[file-webp] test_damaged_last_frame[memory-gif] test_damaged_last_frame[memory-webp] 
+R m7-index, empty files:  exit code 0
+R old: 8 failed, 12 passed, 45 deselected in 0.93s exit code 1  test_animated_image[file-gif] test_animated_image[file-webp] test_animated_image[memory-gif] test_animated_image[memory-webp] test_damaged_last_frame[file-gif] test_damaged_last_frame[file-webp] test_damaged_last_frame[memory-gif] test_damaged_last_frame[memory-webp] 
+R old, empty files: Fatal Python error: Illegal instruction exit code 132
+R damaged png {'blank -> ValueError': 108, 'the same': 192}
+R damaged jpeg {'the same': 290, 'blank -> ValueError': 10}
+R damaged webp {'the same': 300}
+R damaged bmp {'the same': 300}
+R damaged tiff {'blank -> ValueError': 96, 'the same': 204}
+R damaged gif {'the same': 300}
+R damaged ico {'blank -> ValueError': 97, 'the same': 203}
+R damaged webp a {'the same': 300}
+FileNotFoundError: [Errno 2] No such file or directory: 'split.json'
+R new webp video-like, 15 frames of 480x270 (61 KB) | ImageIO 15 frames 242 ms PIL 15 frames 45 ms | largest difference 0
+R new webp video-like, 30 frames of 480x270 (123 KB) | ImageIO 30 frames 767 ms PIL 30 frames 76 ms | largest difference 0
+R new webp video-like, 60 frames of 480x270 (251 KB) | ImageIO 60 frames 2781 ms PIL 60 frames 187 ms | largest difference 0
+R new webp video-like, 120 frames of 480x270 (494 KB) | ImageIO 120 frames 12147 ms PIL 120 frames 316 ms | largest difference 0
+R new webp sticker, 30 frames of 512x512 (201 KB) | ImageIO 30 frames 733 ms PIL 30 frames 116 ms | largest difference 255
+R new webp sticker, 90 frames of 512x512 (605 KB) | ImageIO 90 frames 6084 ms PIL 90 frames 412 ms | largest difference 255
+ModuleNotFoundError: No module named 'kivy.core.image.img_imageio'
+R gil loading gif in a thread (60 frames, 251 ms) with ImageIO: the main thread waited at most 246 ms
+R gil loading gif in a thread (60 frames, 111 ms) with PIL: the main thread waited at most 7 ms
+R gil loading webp in a thread (120 frames, 4069 ms) with ImageIO: the main thread waited at most 4059 ms
+R gil loading webp in a thread (120 frames, 296 ms) with PIL: the main thread waited at most 13 ms
+R new loading gif in a thread (60 frames, 327 ms) with ImageIO: the main thread waited at most 18 ms
+R new loading gif in a thread (60 frames, 96 ms) with PIL: the main thread waited at most 8 ms
+R new loading webp in a thread (120 frames, 4618 ms) with ImageIO: the main thread waited at most 33 ms
+R new loading webp in a thread (120 frames, 299 ms) with PIL: the main thread waited at most 12 ms
+R new six threads at once: 2630 loads, 0 wrong []
+gh: HTTP 404
+== 161486624121 
+﻿<?xml version="1.0" encoding="utf-8"?><Error><Code>BlobNotFound</Code><Message>The specified blob does not exist.
+Time:2026-12-28T04:17:56.9010833Z</Message></Error>

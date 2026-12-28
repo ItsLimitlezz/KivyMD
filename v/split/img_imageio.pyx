@@ -224,13 +224,17 @@ def load_webp(bytes data):
             still = b'VP8X\x0a\0\0\0\x10\0\0\0' + data[p + 6:p + 12] + still
         still = b'RIFF' + (len(still) + 4).to_bytes(4, 'little') + b'WEBP' + still
         source = c_create_image_source(None, still)
-        image = NULL if source == NULL else CGImageSourceCreateImageAtIndex(source, 0, NULL)
+        image = NULL
         if source != NULL:
+            image = CGImageSourceCreateImageAtIndex(source, 0, NULL)
             CFRelease(source)
         if image == NULL:
             break
         rect = CGRectMake(x, H - y - h, w, h)
-        CGContextSetBlendMode(canvas, kCGBlendModeCopy if flags & 2 else kCGBlendModeNormal)
+        if flags & 2:
+            CGContextSetBlendMode(canvas, kCGBlendModeCopy)
+        else:
+            CGContextSetBlendMode(canvas, kCGBlendModeNormal)
         CGContextDrawImage(canvas, rect, image)
         CFRelease(image)
         dest.data = calloc(W * 4, H)

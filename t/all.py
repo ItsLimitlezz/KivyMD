@@ -100,6 +100,19 @@ elif what == 'leak':
     for ext, data in S:
         for how in ('file', 'memory'):
             for _ in range(200): get(Mac, data, ext, how)
+elif what == 'webps':
+    import handwebp
+    far = lambda a, b: 999 if len(a) != len(b) else max((abs(i - j) for i, j in zip(a, b)), default=0)
+    keep = {}
+    for lossy in (False, True):
+        c = {}; p = {}; wrong = 0
+        for seed in range(240):
+            data, want, fr = handwebp.some(seed, lossy=lossy); a = get(Mac, data, 'webp'); keep[f'{seed}-{lossy}'] = [x[2].hex() for x in a]
+            if len(a) != len(want): wrong += 1; continue
+            if lossy: continue
+            for x, y in zip(a, want): d = far(x[2], y); k = '0' if d == 0 else '1-3' if d < 4 else '4 or more'; c[k] = c.get(k, 0) + 1
+        say('webp files made by hand,', 'lossy:' if lossy else 'lossless:', f'{wrong} of 240 with another number of frames;', f'largest difference to my own drawing, frames: {c}' if c else '')
+    json.dump(keep, open(which + '-webps.json', 'w'))
 elif what == 'hurt':  # damaged still pictures: what comes out, to compare old and new
     import hashlib, random
     im = moving(3, 48)[2]; rgb = {}; S = {}
@@ -143,7 +156,7 @@ elif what == 'real':
             b = []
             for _ in range(2): t = time.perf_counter(); k = cls('m', ext='webp', inline=True, rawdata=io.BytesIO(data), keep_data=True)._data; b.append(time.perf_counter() - t)
             r.append(f'{cls.__name__[11:]} {len(k)} frames {min(b) * 1000:.0f} ms'); q.append([rgba(x) for x in k])
-        far = max(max(abs(i - j) for i, j in zip(a[2][3::97], b[2][3::97])) for a, b in zip(*q))
+        far = max(max(abs(a[2][i] - (b[2][i] if i % 4 == 3 else round(b[2][i] * b[2][i | 3] / 255))) for i in range(0, len(b[2]), 97)) for a, b in zip(*q))
         say('webp', name, f'({len(data) // 1024} KB) |', *r, f'| largest difference {far}')
 elif what == 'empty':
     try: say('empty data:', len(get(Mac, b'', 'png')))
