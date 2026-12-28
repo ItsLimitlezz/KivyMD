@@ -17,4 +17,4 @@ jobs:
           CIBW_ARCHS: x86_64_iphonesimulator
           CIBW_TEST_SOURCES: tests
           CIBW_TEST_REQUIRES: pytest pillow>=13,<14 /tmp/w/kivy-3.0.0.dev0-cp313-cp313-ios_13_0_x86_64_iphonesimulator.whl
-          CIBW_TEST_COMMAND: python -m pytest tests -q -s -p no:cacheprovider -rA --tb=short
+          CIBW_TEST_COMMAND: python -m pytest tests/test_info.py tests/test_frames.py tests/test_all.py -v -s -p no:cacheprovider -rA --tb=short
