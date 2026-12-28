@@ -61,6 +61,14 @@ class TestImageIOFrames:
         data = self._to_bytes(images, ext)
         self._assert_frames(load(data, ext), images)
 
+    @pytest.mark.parametrize('ext', ['gif', 'webp'])
+    def test_transparent_frame(self, load, images, ext):
+        """A frame without a visible pixel isn't a damaged one."""
+        images = [image.convert('RGBA') for image in images]
+        images[0].paste((0, 0, 0, 0), (0, 0, 4, 4))
+        data = self._to_bytes(images, ext)
+        self._assert_frames(load(data, ext), images)
+
     def test_pages_are_not_frames(self, load, images):
         data = self._to_bytes(images, 'tiff')
         self._assert_frames(load(data, 'tiff'), images[:1])
@@ -87,7 +95,7 @@ class TestImageIOFrames:
     @pytest.mark.parametrize('ext', ['gif', 'webp'])
     def test_no_frame_left(self, load, images, ext):
         with pytest.raises(ValueError):
-            load(self._to_bytes(images, ext)[:60], ext)
+            load(self._to_bytes(images, ext)[:30], ext)
 
     @pytest.mark.parametrize('ext', ['gif', 'webp', 'png'])
     def test_empty_file(self, load, ext):

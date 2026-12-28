@@ -15,7 +15,7 @@ def pics(tmp_path_factory):
         if f.endswith('.gif'): shutil.copy(os.path.join(HERE, f), d)
     return d
 
-@pytest.mark.parametrize('what', ['frames', 'hand', 'bad', 'speed', 'gil', 'mem', 'empty'])
+@pytest.mark.parametrize('what', ['frames', 'hand', 'bad', 'speed', 'gil', 'mem', 'threads', 'real', 'empty'])
 def test_checks(what, pics, monkeypatch):
     os.chdir(pics); print()
     monkeypatch.setenv('LOADER', 'kivyimageio.img_imageio'); run('all_checks.py', 'new', what)

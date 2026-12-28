@@ -84,10 +84,10 @@ void KivyImageIOProvider::load_supported_source_extensions()
 }
 
 /*
-* Animated images
+* Formats of animated images
 */
 
-bool kivy_imageio_is_animated(CGImageSourceRef source)
+bool kivy_imageio_is_animation_format(CGImageSourceRef source)
 {
     CFStringRef type = CGImageSourceGetType(source);
     return type != NULL && (CFEqual(type, CFSTR("com.compuserve.gif")) ||
