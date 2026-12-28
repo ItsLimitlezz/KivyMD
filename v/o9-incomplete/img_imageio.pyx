@@ -197,8 +197,8 @@ def load_image_data(bytes _url, bytes _data=None):
 def load_animated_webp(bytes _data):
     # Return a list of frames like load_image_data().
     # ImageIO can load them too, but it decodes all earlier frames again for
-    # each frame. So let it decode every frame as an image of its own, and
-    # draw them over each other here.
+    # each frame. So give it one frame after the other, and draw them over
+    # each other here.
     cdef size_t x, y, width, height, length
     cdef size_t canvas_width = int.from_bytes(_data[24:27], 'little') + 1
     cdef size_t canvas_height = int.from_bytes(_data[27:30], 'little') + 1
@@ -245,30 +245,31 @@ def load_animated_webp(bytes _data):
 
 
 def split_animated_webp(data):
-    # Yield the position, the flags and the image of each frame. The image is
-    # a webp file of its own:
+    # Yield the position and the flags of each frame, and an animated webp
+    # file with this frame only:
     # https://developers.google.com/speed/webp/docs/riff_container
-    def number(start, size=3):
-        return int.from_bytes(data[start:start + size], 'little')
+    def number(position, size):
+        return int.from_bytes(data[position:position + size], 'little')
 
-    profile = b''
+    header = None
     start = 12
-    while start + 8 <= len(data):
+    while True:
         size = number(start + 4, 4)
-        end = start + 8 + size
-        if end > len(data):
-            break
-        if data[start:start + 4] == b'ICCP':
-            profile = data[start:end + size % 2]
-        elif data[start:start + 4] == b'ANMF':
-            # The flags say if there is a color profile and transparency.
-            image = (
-                b'WEBPVP8X\x0a\0\0\0' + bytes([data[20] & 0x30, 0, 0, 0]) +
-                data[start + 14:start + 20] + profile + data[start + 24:end])
-            image = b'RIFF' + len(image).to_bytes(4, 'little') + image
+        end = start + 8 + size + size % 2
+        if start + 8 > len(data):
+            return
+        if data[start:start + 4] == b'ANMF':
+            if header is None:
+                # What comes before the first frame, like a color profile.
+                header = data[30:start]
+            frame_size = data[start + 14:start + 20]
+            image = b''.join((
+                b'WEBP', data[12:24], frame_size, header,
+                data[start:start + 8], bytes(6), data[start + 14:end]))
             yield (
-                number(start + 8) * 2, number(start + 11) * 2,
-                data[start + 23], image)
+                number(start + 8, 3) * 2, number(start + 11, 3) * 2,
+                number(start + 23, 1),
+                b'RIFF' + len(image).to_bytes(4, 'little') + image)
         start = end
 
 

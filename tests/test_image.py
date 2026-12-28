@@ -290,9 +290,10 @@ class TestImageIOFrames:
         self._assert_frames(load(data, ext), images)
 
     def test_webp_drawing_modes(self, load):
-        """Pillow stores the first frames so that they clear the area of the
-        previous one, and the others so that they are drawn over it, with and
-        without its pixels in the transparent parts."""
+        """A square moves over a transparent image and over a green one, then
+        it gets a hole. Pillow stores this with frames that clear their area
+        afterwards, that are drawn over the previous image, and that replace
+        its pixels."""
         PILImage = pytest.importorskip('PIL.Image')
         images = []
         for color in ((0, 0, 0, 0), (0, 255, 0, 255)):
@@ -320,6 +321,15 @@ class TestImageIOFrames:
             self._to_bytes(images, 'webp', icc_profile=profile), 'webp')._data
         assert len(frames) == 3
         assert frames[0].data == still.data
+
+    def test_webp_unknown_chunk(self, load, images):
+        data = self._to_bytes(images, 'webp')
+        position = data.rindex(b'ANMF')
+        # There is one more byte after a chunk with an odd size.
+        chunk = b'TEST\x01\0\0\0a\0'
+        size = (len(data) + len(chunk) - 8).to_bytes(4, 'little')
+        data = data[:4] + size + data[8:position] + chunk + data[position:]
+        self._assert_frames(load(data, 'webp'), images)
 
     def test_webp_frame_outside_of_the_image(self, load, images):
         data = bytearray(self._to_bytes(images, 'webp'))

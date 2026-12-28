@@ -40,3 +40,6 @@ for name, k in (('lossless', dict(lossless=True)), ('lossy', dict(quality=70))):
         for n in range(0, len(d), 1 if len(d) < 1500 else len(d) // 700):
             r = tried(d[:n], 'file' if n % 3 == 0 else 'memory'); key = r if isinstance(r, str) else f'{len(r)} frames' + ('' if r == good[:len(r)] else ' WRONG'); c[key] = c.get(key, 0) + 1
         say(f'{name}{", transparent" if alpha else ""}: {len(d)} bytes, {len(good)} frames; cut off everywhere:', c)
+# a file with EXIF and XMP data (the flags in the header say so, the chunks come after the frames)
+f = pics(True); d = enc(f, lossless=True); ex = P.Exif(); ex[271] = 'maker'; ex[274] = 1; e = enc(f, lossless=True, exif=ex.tobytes(), xmp=b'<x:xmpmeta xmlns:x="adobe:ns:meta/"/>', icc_profile=swap)
+s = enc(f, lossless=True, icc_profile=swap); say('with EXIF and XMP: chunks', [n for n in (b'EXIF', b'XMP ', b'ICCP') if n in e], 'flags', hex(e[20]), 'the same frames:', tried(e) == get(s))
