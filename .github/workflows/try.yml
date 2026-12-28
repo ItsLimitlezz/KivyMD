@@ -1,15 +1,19 @@
-name: gif-probe
+name: gif
 on: push
 permissions: {contents: read}
 jobs:
   mac:
     strategy: {fail-fast: false, matrix: {os: [macos-26, macos-15-intel]}}
     runs-on: ${{ matrix.os }}
-    timeout-minutes: 15
-    env: {PYTHONUTF8: "1"}
+    timeout-minutes: 30
+    env: {PYTHONUTF8: "1", KIVY_GL_BACKEND: mock, KIVY_NO_ARGS: "1"}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
         with: {python-version: "3.13"}
-      - run: python -m pip install -q "pillow>=13,<14" 2>&1 | grep -v notice || true
-      - run: python t/probe2.py
+      - run: bash t/setup.sh
+      - run: bash t/variants.sh
+      - run: bash t/measure.sh
+      - run: bash t/leak.sh
+        timeout-minutes: 8
+        continue-on-error: true

@@ -1,0 +1,2 @@
+use() { rm -f "$S"/kivy/core/image/img_imageio*.so; cp v/$1/img_imageio*.so "$S/kivy/core/image/"; }
+for v in old new; do use $v; MallocStackLogging=1 leaks --atExit -- n/bin/python t/all.py $v leak > leak-$v.txt 2>&1; echo "R $v: $(grep -m1 "leaks for" leak-$v.txt)"; grep -o "CFURL\|CFData\|CGImageSource\|CGImage\b\|CGColorSpace\|CGContext\|NSURL\|IIO[A-Za-z]*" leak-$v.txt | sort | uniq -c | sort -rn | head -12 | sed 's/^/R    /'; tail -n 3 leak-$v.txt | cut -c1-200; done
