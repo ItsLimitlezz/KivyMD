@@ -75,9 +75,11 @@ elif what == 'speed':
 elif what == 'gil':
     for ext, data in (('gif', enc('gif', moving(60, 500))), ('webp', enc('webp', moving(120, 500), quality=80))):
         for cls in (Mac, Pil):
-            done = []; T = threading.Thread(target=lambda: done.append(len(get(cls, data, ext)))); gap = 0; T.start(); s = last = time.perf_counter()
+            done = []; gap = 0; go = threading.Event()
+            def work(): go.wait(); time.sleep(.05); s = time.perf_counter(); n = len(cls('m', ext=ext, inline=True, rawdata=io.BytesIO(data), keep_data=True)._data); done.extend((n, time.perf_counter() - s))
+            T = threading.Thread(target=work); T.start(); go.set(); last = time.perf_counter()
             while T.is_alive(): time.sleep(.001); n = time.perf_counter(); gap = max(gap, n - last); last = n
-            say(f'loading {ext} in a thread ({done[0]} frames, {(last - s) * 1000:.0f} ms) with {cls.__name__[11:]}: the main thread waited at most {gap * 1000:.0f} ms')
+            say(f'loading {ext} in a thread ({done[0]} frames, {done[1] * 1000:.0f} ms) with {cls.__name__[11:]}: the main thread waited at most {gap * 1000:.0f} ms')
 elif what == 'mem':
     import resource
     rss = lambda: resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6
@@ -98,6 +100,51 @@ elif what == 'leak':
     for ext, data in S:
         for how in ('file', 'memory'):
             for _ in range(200): get(Mac, data, ext, how)
+elif what == 'hurt':  # damaged still pictures: what comes out, to compare old and new
+    import hashlib, random
+    im = moving(3, 48)[2]; rgb = {}; S = {}
+    for e in ('png', 'jpeg', 'webp', 'bmp', 'tiff', 'gif', 'ico'):
+        b = io.BytesIO(); im.save(b, e); S[e] = b.getvalue()
+    b = io.BytesIO(); a = im.convert('RGBA'); a.putalpha(im.convert('L')); a.save(b, 'webp', lossless=True); S['webp a'] = b.getvalue()
+    for e, data in S.items():
+        R = random.Random(5); r = []
+        for k in range(300):
+            b = bytearray(data); b[R.randrange(len(b))] ^= R.randrange(1, 256)
+            if k % 3 == 0: b = b[:R.randrange(1, len(b))]
+            try: a = get(Mac, bytes(b), e.split()[0]); r.append('blank' if not any(a[0][2]) else hashlib.md5(repr(a).encode()).hexdigest())
+            except Exception as x: r.append(type(x).__name__)
+        rgb[e] = r
+    json.dump(rgb, open(which + '-hurt.json', 'w'))
+elif what == 'threads':
+    f = moving(9, 96); S = [('gif', enc('gif', f)), ('webp', enc('webp', f, quality=80)), ('webp', enc('webp', f, lossless=True)), ('png', enc('png', f[:1])), ('tiff', enc('tiff', f[:1]))]; good = [get(Mac, d, e) for e, d in S]; bad = []; n = [0]
+    def work(k):
+        end = time.perf_counter() + 8
+        while time.perf_counter() < end:
+            for i, (e, d) in enumerate(S):
+                try: ok = get(Mac, d, e) == good[i]
+                except Exception as x: ok = False; bad.append(repr(x))
+                n[0] += 1
+                if not ok: bad.append(e)
+    T = [threading.Thread(target=work, args=(k,)) for k in range(6)]; [t.start() for t in T]; [t.join() for t in T]
+    say(f'six threads at once: {n[0]} loads, {len(bad)} wrong', bad[:4])
+elif what == 'real':
+    from PIL import ImageChops as C, ImageFilter
+    import random
+    def video(n, w, h):
+        a = P.effect_noise((w, h), 90).filter(ImageFilter.GaussianBlur(3)); b = P.linear_gradient('L').resize((w, h)); c = P.radial_gradient('L').resize((w, h)); return [P.merge('RGB', (C.offset(a, i * 3, i), C.offset(b, 0, i * 2), C.offset(c, -i * 4, 0))) for i in range(n)]
+    def sticker(n):
+        r = []
+        for i in range(n): im = P.new('RGBA', (512, 512), (0, 0, 0, 0)); d = D.Draw(im); d.ellipse((60 + i, 80, 380 + i, 400), (255, 200, 0, 255)); d.ellipse((150 + i, 180, 190 + i, 220 + i % 9), (0, 0, 0, 255)); d.ellipse((250 + i, 180, 290 + i, 220 + i % 9), (0, 0, 0, 255)); d.arc((140 + i, 220, 300 + i, 340), 20, 160, (120, 0, 0, 255), 12); r.append(im)
+        return r
+    L = [(f'video-like, {n} frames of 480x270', enc('webp', video(n, 480, 270), quality=75)) for n in (15, 30, 60, 120)] + [(f'sticker, {n} frames of 512x512', enc('webp', sticker(n), quality=80)) for n in (30, 90)]
+    for name, data in L:
+        r = []; q = []
+        for cls in (Mac, Pil):
+            b = []
+            for _ in range(2): t = time.perf_counter(); k = cls('m', ext='webp', inline=True, rawdata=io.BytesIO(data), keep_data=True)._data; b.append(time.perf_counter() - t)
+            r.append(f'{cls.__name__[11:]} {len(k)} frames {min(b) * 1000:.0f} ms'); q.append([rgba(x) for x in k])
+        far = max(max(abs(i - j) for i, j in zip(a[2][3::97], b[2][3::97])) for a, b in zip(*q))
+        say('webp', name, f'({len(data) // 1024} KB) |', *r, f'| largest difference {far}')
 elif what == 'empty':
     try: say('empty data:', len(get(Mac, b'', 'png')))
     except Exception as e: say('empty data:', type(e).__name__, e)

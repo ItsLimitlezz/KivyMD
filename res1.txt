@@ -1,0 +1,586 @@
+completed success attempt 1 https://github.com/ItsLimitlezz/KivyMD/actions/runs/52220173644
+mac (macos-26): completed success 161484001462
+mac (macos-15-intel): completed success 161484001657
+== 161484001462 Image: macos-26-arm64
+  mirror: https://raw.githubusercontent.com/actions/python-versions/main
+R kivy 3.0.0.dev0 ec55c9bb130ecf1c3ec34846d029d2a046cfe9fd 20261228 Pillow 13.0.0
+R built:       10 of       10
+R new: 2 failed, 18 passed, 45 deselected in 0.23s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R new, empty files:  6 passed, 59 deselected in 0.06s exit code 0 
+R gil: 2 failed, 18 passed, 45 deselected in 0.16s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R gil, empty files:  6 passed, 59 deselected in 0.05s exit code 0 
+R m1-first-only: 10 failed, 10 passed, 45 deselected in 0.25s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-gif] - AssertionError: assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-webp] - AssertionError: assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-gif] - assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-webp] - assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-gif] - AssertionError: assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-webp] - AssertionError: assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-gif] - assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-webp] - assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R m1-first-only, empty files:  6 passed, 59 deselected in 0.04s exit code 0 
+R m2-any-format: 6 failed, 14 passed, 45 deselected in 0.22s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_pages_are_not_frames[file] - AssertionError: assert 3 == 1
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_pages_are_not_frames[memory] - assert 3 == 1
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_sizes_are_not_frames[file] - ValueError: too many values to unpack (expected 1)
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_sizes_are_not_frames[memory] - ValueError: too many values to unpack (expected 1)
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R m2-any-format, empty files:  6 passed, 59 deselected in 0.04s exit code 0 
+R m3-no-gif: 6 failed, 14 passed, 45 deselected in 0.46s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-gif] - AssertionError: assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-gif] - assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-gif] - AssertionError: assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-gif] - assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R m3-no-gif, empty files:  6 passed, 59 deselected in 0.07s exit code 0 
+R m4-no-webp: 6 failed, 14 passed, 45 deselected in 0.23s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-webp] - AssertionError: assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-webp] - assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-webp] - AssertionError: assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-webp] - assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R m4-no-webp, empty files:  6 passed, 59 deselected in 0.04s exit code 0 
+R m5-no-check: 4 failed, 16 passed, 45 deselected in 0.34s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-webp] - AssertionError: assert 3 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-webp] - assert 3 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R m5-no-check, empty files:  6 passed, 59 deselected in 0.05s exit code 0 
+R m6-empty: 2 failed, 18 passed, 45 deselected in 0.19s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R m6-empty, empty files:  3 failed, 3 passed, 59 deselected in 0.11s exit code 1 
+R m7-index: 10 failed, 10 passed, 45 deselected in 0.26s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-gif] - AssertionError: assert b'\xff\x00\x0...f\x00\x00\xff' == b'\x00\xff\x0...0\xff\x00\xff'
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-webp] - AssertionError: assert b'\xff\x00\x0...f\x00\x00\xff' == b'\x00\xff\x0...0\xff\x00\xff'
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-gif] - AssertionError: assert b'\xff\x00\x0...f\x00\x00\xff' == b'\x00\xff\x0...0\xff\x00\xff'
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-webp] - AssertionError: assert b'\xff\x00\x0...f\x00\x00\xff' == b'\x00\xff\x0...0\xff\x00\xff'
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-gif] - AssertionError: assert b'\xff\x00\x0...f\x00\x00\xff' == b'\x00\xff\x0...0\xff\x00\xff'
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-webp] - AssertionError: assert 3 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-gif] - AssertionError: assert b'\xff\x00\x0...f\x00\x00\xff' == b'\x00\xff\x0...0\xff\x00\xff'
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-webp] - assert 3 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R m7-index, empty files:  6 passed, 59 deselected in 0.04s exit code 0 
+R old: 10 failed, 10 passed, 45 deselected in 0.22s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-gif] - AssertionError: assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-webp] - AssertionError: assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-gif] - assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-webp] - assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-gif] - AssertionError: assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-webp] - AssertionError: assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-gif] - assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-webp] - assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R old, empty files:  ...exit code 133 
+R whole test_image.py: 2 failed, 56 passed, 7 skipped in 3.42s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R    SKIPPED [6] kivy/tests/test_image.py:363: Skipping because gl backend is set to mock
+R    SKIPPED [1] kivy/tests/test_image.py:419: Skipping because gl backend is set to mock
+R whole test_image_provider.py: 61 passed, 23 skipped in 0.97s exit code 0 
+R    SKIPPED [1] kivy/tests/test_image_provider.py:726: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0), leaving t0.id == 0
+R    SKIPPED [5] kivy/tests/test_image_provider.py:1019: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1032: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [2] kivy/tests/test_image_provider.py:1044: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1074: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1087: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [3] kivy/tests/test_image_provider.py:1112: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1125: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1149: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1163: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1216: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1240: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [2] kivy/tests/test_image_provider.py:1268: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1307: Skipping because gl backend is set to mock
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1316: Skipping because gl backend is set to mock
+R whole test_imageloader.py: 4 failed, 6 passed in 12.20s exit code 1 
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_ImageLoaderImageIO - AssertionError: ImageLoaderImageIO: 2078 passed, 129 skipped, 1668 failed
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_ImageLoaderPIL - AssertionError: ImageLoaderPIL: 3628 passed, 123 skipped, 449 failed
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_ImageLoaderSDL3 - AssertionError: ImageLoaderSDL3: 2954 passed, 0 skipped, 266 failed
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_missing_tests - AssertionError: False is not true : Missing ImageLoader test case: test_ImageLoaderThorvgSvg
+R old pics/big.gif                         1 frames, Pillow 60; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear-d0b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear-d1.gif                    1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear-d1b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear-d2.gif                    1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear-d2b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear-d3.gif                    1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear.png                       1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear.webp                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/opaque.avif                     1 frames, Pillow 8; 0 of 1 frames as Pillow; from memory the same
+R old pics/opaque.gif                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/opaque.png                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/opaque.webp                     1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/pages.tiff                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/s-l.png                         1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s-rgb.png                       1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s-rgba.png                      1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s-semi.png                      1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R old pics/s-semi.webp                     1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R old pics/s.bmp                           1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s.gif                           1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s.icns                          1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s.ico                           1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s.jpg                           1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R old pics/s.tiff                          1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s.webp                          1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/semi.png                        1 frames, Pillow 8; 0 of 1 frames as Pillow; from memory the same
+R old pics/semi.webp                       1 frames, Pillow 8; 0 of 1 frames as Pillow; from memory the same
+R old pics/small.webp                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old kivy-image-loading.gif               1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old kivy-simple_cv_joint_animated.gif    1 frames, Pillow 22; 1 of 1 frames as Pillow; from memory the same
+R SUITE old ImageLoaderImageIO: 2078 passed, 129 skipped, 1668 failed
+R SUITE old passed 2078 skipped 129 failed 1668
+R SUITE old ALPHA+png                    ok    16  skip    0  fail  512
+R SUITE old ALPHA+sgi                    ok     8  skip    0  fail  256
+R SUITE old ALPHA+tga                    ok     8  skip    0  fail  256
+R SUITE old BINARY+bmp                   ok    70  skip    0  fail    0
+R SUITE old BINARY+gif                   ok    70  skip    0  fail    0
+R SUITE old BINARY+ico                   ok     0  skip   70  fail    0
+R SUITE old BINARY+png                   ok   350  skip    0  fail    0
+R SUITE old BINARY+sgi                   ok    70  skip    0  fail    0
+R SUITE old BINARY+tga                   ok    70  skip    0  fail    0
+R SUITE old GRAY-ALPHA+png               ok    12  skip    0  fail  322
+R SUITE old GRAY-ALPHA+tga               ok    12  skip    0  fail  322
+R SUITE old GRAY-BINARY+png              ok   180  skip    0  fail    0
+R SUITE old GRAY-BINARY+tga              ok    90  skip    0  fail    0
+R SUITE old GRAY-OPAQUE+pgm              ok    74  skip    0  fail    0
+R SUITE old GRAY-OPAQUE+png              ok   148  skip    0  fail    0
+R SUITE old GRAY-OPAQUE+tga              ok    74  skip    0  fail    0
+R SUITE old OPAQUE+bmp                   ok   118  skip    0  fail    0
+R SUITE old OPAQUE+gif                   ok   118  skip    0  fail    0
+R SUITE old OPAQUE+ico                   ok     0  skip   59  fail    0
+R SUITE old OPAQUE+png                   ok   354  skip    0  fail    0
+R SUITE old OPAQUE+ppm                   ok    59  skip    0  fail    0
+R SUITE old OPAQUE+sgi                   ok    59  skip    0  fail    0
+R SUITE old OPAQUE+tga                   ok    59  skip    0  fail    0
+R SUITE old OPAQUE+tiff                  ok    59  skip    0  fail    0
+R new pics/big.gif                         60 frames, Pillow 60; as Pillow; from memory the same
+R new pics/clear-d0b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R new pics/clear-d1.gif                    8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/clear-d1b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R new pics/clear-d2.gif                    8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/clear-d2b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R new pics/clear-d3.gif                    8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/clear.png                       1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R new pics/clear.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/opaque.avif                     1 frames, Pillow 8; 0 of 1 frames as Pillow; from memory the same
+R new pics/opaque.gif                      8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/opaque.png                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R new pics/opaque.webp                     8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/pages.tiff                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R new pics/s-l.png                         1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s-rgb.png                       1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s-rgba.png                      1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s-semi.png                      1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R new pics/s-semi.webp                     1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R new pics/s.bmp                           1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s.gif                           1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s.icns                          1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s.ico                           1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s.jpg                           1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R new pics/s.tiff                          1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s.webp                          1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/semi.png                        1 frames, Pillow 8; 0 of 1 frames as Pillow; from memory the same
+R new pics/semi.webp                       8 frames, Pillow 8; 0 of 8 frames as Pillow; from memory the same
+R new pics/small.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R new kivy-image-loading.gif               8 frames, Pillow 8; as Pillow; from memory the same
+R new kivy-simple_cv_joint_animated.gif    22 frames, Pillow 22; as Pillow; from memory the same
+R SUITE new ImageLoaderImageIO: 2078 passed, 129 skipped, 1668 failed
+R SUITE new passed 2078 skipped 129 failed 1668
+R SUITE new ALPHA+png                    ok    16  skip    0  fail  512
+R SUITE new ALPHA+sgi                    ok     8  skip    0  fail  256
+R SUITE new ALPHA+tga                    ok     8  skip    0  fail  256
+R SUITE new BINARY+bmp                   ok    70  skip    0  fail    0
+R SUITE new BINARY+gif                   ok    70  skip    0  fail    0
+R SUITE new BINARY+ico                   ok     0  skip   70  fail    0
+R SUITE new BINARY+png                   ok   350  skip    0  fail    0
+R SUITE new BINARY+sgi                   ok    70  skip    0  fail    0
+R SUITE new BINARY+tga                   ok    70  skip    0  fail    0
+R SUITE new GRAY-ALPHA+png               ok    12  skip    0  fail  322
+R SUITE new GRAY-ALPHA+tga               ok    12  skip    0  fail  322
+R SUITE new GRAY-BINARY+png              ok   180  skip    0  fail    0
+R SUITE new GRAY-BINARY+tga              ok    90  skip    0  fail    0
+R SUITE new GRAY-OPAQUE+pgm              ok    74  skip    0  fail    0
+R SUITE new GRAY-OPAQUE+png              ok   148  skip    0  fail    0
+R SUITE new GRAY-OPAQUE+tga              ok    74  skip    0  fail    0
+R SUITE new OPAQUE+bmp                   ok   118  skip    0  fail    0
+R SUITE new OPAQUE+gif                   ok   118  skip    0  fail    0
+R SUITE new OPAQUE+ico                   ok     0  skip   59  fail    0
+R SUITE new OPAQUE+png                   ok   354  skip    0  fail    0
+R SUITE new OPAQUE+ppm                   ok    59  skip    0  fail    0
+R SUITE new OPAQUE+sgi                   ok    59  skip    0  fail    0
+R SUITE new OPAQUE+tga                   ok    59  skip    0  fail    0
+R SUITE new OPAQUE+tiff                  ok    59  skip    0  fail    0
+R new empty data: ValueError No image to load at None
+R the same as before: pics/clear-d0b1.png pics/clear-d1b1.png pics/clear-d2b1.png pics/clear.png pics/opaque.avif pics/opaque.png pics/pages.tiff pics/s-l.png pics/s-rgb.png pics/s-rgba.png pics/s-semi.png pics/s-semi.webp pics/s.bmp pics/s.gif pics/s.icns pics/s.ico pics/s.jpg pics/s.tiff pics/s.webp pics/semi.png
+R more frames, first one as before: pics/big.gif pics/clear-d1.gif pics/clear-d2.gif pics/clear-d3.gif pics/clear.webp pics/opaque.gif pics/opaque.webp pics/semi.webp pics/small.webp kivy-image-loading.gif kivy-simple_cv_joint_animated.gif
+R other changes:
+R new gif files made by hand {'mac': 1429, 'pil': 1045, 'frames': 1579, 'files': 400, 'macfiles': 314}
+R new    not as expected: 5 6 6 1 [(2, None, False, False, (0, 0, 24, 18)), (0, None, True, True, (0, 1, 24, 6)), (3, 40, False, True, (9, 0, 10, 5)), (2, None, True, False, (1, 1, 6, 15)), (1, 5, False, True, (1, 5, 13, 11)), (1, None, False, True, (0, 3, 24, 14))]
+R new    not as expected: 7 4 4 0 [(2, None, True, False, (1, 3, 13, 2)), (1, 5, True, True, (6, 0, 16, 18)), (1, 5, False, False, (2, 4, 8, 4)), (1, 5, False, True, (9, 10, 6, 7))]
+R new    not as expected: 12 5 5 1 [(2, None, False, False, (0, 0, 24, 18)), (1, None, True, False, (14, 3, 5, 2)), (1, None, False, False, (6, 12, 7, 5)), (2, None, True, False, (1, 1, 3, 4)), (1, None, False, False, (9, 13, 9, 1))]
+R new    not as expected: 13 4 4 2 [(3, None, False, False, (0, 0, 24, 18)), (2, 40, True, False, (8, 7, 10, 3)), (2, None, False, False, (14, 16, 2, 1)), (3, None, True, True, (0, 0, 19, 15))]
+R new    not as expected: 14 2 2 0 [(3, None, False, False, (1, 1, 21, 17)), (1, None, True, True, (3, 4, 7, 6))]
+R new    not as expected: 19 2 2 0 [(2, None, False, True, (3, 6, 17, 4)), (1, 5, False, True, (2, 3, 4, 15))]
+R new cut off gif (8832 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: 2, 70%: 2, 90%: 4, 90%: 4, 98%: 5, 98%: 5, 100%: 6, 100%: 6
+R new one wrong byte in gif, 300 times: {'all frames, none blank': 297, 'all frames, some blank': 1, 'fewer frames, none blank': 2}
+R new cut off webp (4190 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: ValueError, 70%: ValueError, 90%: ValueError, 90%: ValueError, 98%: ValueError, 98%: ValueError, 100%: 6, 100%: 6
+R new one wrong byte in webp, 300 times: {'ValueError': 88, 'all frames, none blank': 191, 'fewer frames, none blank': 21}
+R new cut off webp (1518 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: ValueError, 70%: ValueError, 90%: ValueError, 90%: ValueError, 98%: ValueError, 98%: ValueError, 100%: 6, 100%: 6
+R new one wrong byte in webp, 300 times: {'ValueError': 38, 'all frames, none blank': 244, 'fewer frames, none blank': 18}
+R new speed still 32x32 png png | ImageIO 1 frames 0.07 ms PIL 1 frames 0.03 ms
+R new speed still 32x32 jpeg jpeg | ImageIO 1 frames 0.06 ms PIL 1 frames 0.03 ms
+R new speed still 500x500 png png | ImageIO 1 frames 3.68 ms PIL 1 frames 3.09 ms
+R new speed still 500x500 jpeg jpeg | ImageIO 1 frames 1.34 ms PIL 1 frames 0.95 ms
+R new speed still 2000x1500 png png | ImageIO 1 frames 41.76 ms PIL 1 frames 43.32 ms
+R new speed still 2000x1500 jpeg jpeg | ImageIO 1 frames 30.45 ms PIL 1 frames 18.69 ms
+R new speed 15 frames of 500x500 gif | ImageIO 15 frames 11.78 ms PIL 15 frames 4.86 ms
+R new speed 15 frames of 500x500 (lossy) webp | ImageIO 15 frames 42.41 ms PIL 15 frames 6.97 ms
+R new speed 30 frames of 500x500 gif | ImageIO 30 frames 20.58 ms PIL 30 frames 8.14 ms
+R new speed 30 frames of 500x500 (lossy) webp | ImageIO 30 frames 129.94 ms PIL 30 frames 14.86 ms
+R new speed 60 frames of 500x500 gif | ImageIO 60 frames 41.03 ms PIL 60 frames 14.44 ms
+R new speed 60 frames of 500x500 (lossy) webp | ImageIO 60 frames 485.47 ms PIL 60 frames 26.46 ms
+R new speed 60 frames of 500x500 (lossless) webp | ImageIO 60 frames 518.08 ms PIL 60 frames 28.47 ms
+R new speed 120 frames of 500x500 gif | ImageIO 120 frames 91.15 ms PIL 120 frames 29.81 ms
+R new speed 120 frames of 500x500 (lossy) webp | ImageIO 120 frames 1769.67 ms PIL 120 frames 60.06 ms
+R new speed 120 frames of 500x500 (lossless) webp | ImageIO 120 frames 1878.01 ms PIL 120 frames 57.96 ms
+R new speed 240 frames of 500x500 gif | ImageIO 240 frames 179.86 ms PIL 240 frames 59.63 ms
+R new speed 240 frames of 500x500 (lossy) webp | ImageIO 240 frames 7447.57 ms PIL 240 frames 121.20 ms
+R gil loading gif in a thread (60 frames, 5 ms) with ImageIO: the main thread waited at most 5 ms
+R gil loading gif in a thread (60 frames, 2343 ms) with PIL: the main thread waited at most 38 ms
+R gil loading webp in a thread (120 frames, 7 ms) with ImageIO: the main thread waited at most 7 ms
+R gil loading webp in a thread (120 frames, 53 ms) with PIL: the main thread waited at most 8 ms
+R new loading gif in a thread (60 frames, 55 ms) with ImageIO: the main thread waited at most 6 ms
+R new loading gif in a thread (60 frames, 2364 ms) with PIL: the main thread waited at most 36 ms
+R new loading webp in a thread (120 frames, 2436 ms) with ImageIO: the main thread waited at most 13 ms
+R new loading webp in a thread (120 frames, 71 ms) with PIL: the main thread waited at most 7 ms
+R old memory: gif from file in the main thread, 2000 more loads: +1.1 MB
+R old memory: gif from file in the thread thread, 2000 more loads: +1.2 MB
+R old memory: gif from memory in the main thread, 2000 more loads: +0.0 MB
+R old memory: gif from memory in the thread thread, 2000 more loads: +0.2 MB
+R old memory: webp from file in the main thread, 2000 more loads: +1.2 MB
+R old memory: webp from file in the thread thread, 2000 more loads: +1.2 MB
+R old memory: webp from memory in the main thread, 2000 more loads: +0.0 MB
+R old memory: webp from memory in the thread thread, 2000 more loads: +0.0 MB
+R old memory: png from file in the main thread, 2000 more loads: +0.7 MB
+R old memory: png from file in the thread thread, 2000 more loads: +1.2 MB
+R old memory: png from memory in the main thread, 2000 more loads: +0.0 MB
+R old memory: png from memory in the thread thread, 2000 more loads: +0.1 MB
+R new memory: gif from file in the main thread, 2000 more loads: +0.2 MB
+R new memory: gif from file in the thread thread, 2000 more loads: +0.2 MB
+R new memory: gif from memory in the main thread, 2000 more loads: +0.0 MB
+R new memory: gif from memory in the thread thread, 2000 more loads: +0.0 MB
+R new memory: webp from file in the main thread, 2000 more loads: +0.0 MB
+R new memory: webp from file in the thread thread, 2000 more loads: +0.0 MB
+R new memory: webp from memory in the main thread, 2000 more loads: +0.0 MB
+R new memory: webp from memory in the thread thread, 2000 more loads: +0.0 MB
+R new memory: png from file in the main thread, 2000 more loads: +0.0 MB
+R new memory: png from file in the thread thread, 2000 more loads: +0.0 MB
+R new memory: png from memory in the main thread, 2000 more loads: +0.0 MB
+R new memory: png from memory in the thread thread, 2000 more loads: +0.0 MB
+R old: 
+R new: 
+== 161484001657 Image: macos-15
+  mirror: https://raw.githubusercontent.com/actions/python-versions/main
+R kivy 3.0.0.dev0 ec55c9bb130ecf1c3ec34846d029d2a046cfe9fd 20261228 Pillow 13.0.0
+R built:       10 of       10
+R new: 2 failed, 18 passed, 45 deselected in 0.35s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R new, empty files:  6 passed, 59 deselected in 0.07s exit code 0 
+R gil: 2 failed, 18 passed, 45 deselected in 0.28s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R gil, empty files:  6 passed, 59 deselected in 0.08s exit code 0 
+R m1-first-only: 10 failed, 10 passed, 45 deselected in 0.41s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-gif] - AssertionError: assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-webp] - AssertionError: assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-gif] - assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-webp] - assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-gif] - AssertionError: assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-webp] - AssertionError: assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-gif] - assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-webp] - assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R m1-first-only, empty files:  6 passed, 59 deselected in 0.08s exit code 0 
+R m2-any-format: 6 failed, 14 passed, 45 deselected in 0.30s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_pages_are_not_frames[file] - AssertionError: assert 3 == 1
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_pages_are_not_frames[memory] - assert 3 == 1
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_sizes_are_not_frames[file] - ValueError: too many values to unpack (expected 1)
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_sizes_are_not_frames[memory] - ValueError: too many values to unpack (expected 1)
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R m2-any-format, empty files:  6 passed, 59 deselected in 0.10s exit code 0 
+R m3-no-gif: 6 failed, 14 passed, 45 deselected in 0.31s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-gif] - AssertionError: assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-gif] - assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-gif] - AssertionError: assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-gif] - assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R m3-no-gif, empty files:  6 passed, 59 deselected in 0.08s exit code 0 
+R m4-no-webp: 6 failed, 14 passed, 45 deselected in 0.51s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-webp] - AssertionError: assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-webp] - assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-webp] - AssertionError: assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-webp] - assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R m4-no-webp, empty files:  6 passed, 59 deselected in 0.15s exit code 0 
+R m5-no-check: 4 failed, 16 passed, 45 deselected in 0.38s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-webp] - AssertionError: assert 3 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-webp] - assert 3 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R m5-no-check, empty files:  6 passed, 59 deselected in 0.08s exit code 0 
+R m6-empty: 2 failed, 18 passed, 45 deselected in 0.58s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R m6-empty, empty files:  3 failed, 3 passed, 59 deselected in 0.29s exit code 1 
+R m7-index: 10 failed, 10 passed, 45 deselected in 0.47s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-gif] - AssertionError: assert b'\xff\x00\x0...f\x00\x00\xff' == b'\x00\xff\x0...0\xff\x00\xff'
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-webp] - AssertionError: assert b'\xff\x00\x0...f\x00\x00\xff' == b'\x00\xff\x0...0\xff\x00\xff'
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-gif] - AssertionError: assert b'\xff\x00\x0...f\x00\x00\xff' == b'\x00\xff\x0...0\xff\x00\xff'
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-webp] - AssertionError: assert b'\xff\x00\x0...f\x00\x00\xff' == b'\x00\xff\x0...0\xff\x00\xff'
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-gif] - AssertionError: assert b'\xff\x00\x0...f\x00\x00\xff' == b'\x00\xff\x0...0\xff\x00\xff'
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-webp] - AssertionError: assert 3 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-gif] - AssertionError: assert b'\xff\x00\x0...f\x00\x00\xff' == b'\x00\xff\x0...0\xff\x00\xff'
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-webp] - assert 3 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R m7-index, empty files:  6 passed, 59 deselected in 0.08s exit code 0 
+R old: 10 failed, 10 passed, 45 deselected in 0.39s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-gif] - AssertionError: assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[file-webp] - AssertionError: assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-gif] - assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_animated_image[memory-webp] - assert 1 == 3
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-gif] - AssertionError: assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[file-webp] - AssertionError: assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-gif] - assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_damaged_last_frame[memory-webp] - assert 1 == 2
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R old, empty files: ...Fatal Python error: Illegal instruction Extension modules: kivy._metrics, kivy._clock, kivy.properties, kivy.weakproxy, kivy._event, kivy.graphics.buffer, kivy.graphics.cgl, kivy.graphics.vertex, kivy.graphics.transformation, img_imageio, kivy.core.image.img_imageio, kivy.core.image._img_sdl3, PIL._imaging, kivy.lib.thorvg._thorvg, kivy.graphics.context_instructions, kivy.graphics.context, kivy
+R whole test_image.py: 2 failed, 56 passed, 7 skipped in 3.69s exit code 1 
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[file-gif] - Failed: DID NOT RAISE ValueError
+R    FAILED kivy/tests/test_image.py::TestImageIOFrames::test_no_frame_left[memory-gif] - Failed: DID NOT RAISE ValueError
+R    SKIPPED [6] kivy/tests/test_image.py:363: Skipping because gl backend is set to mock
+R    SKIPPED [1] kivy/tests/test_image.py:419: Skipping because gl backend is set to mock
+R whole test_image_provider.py: 61 passed, 23 skipped in 3.65s exit code 0 
+R    SKIPPED [1] kivy/tests/test_image_provider.py:726: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0), leaving t0.id == 0
+R    SKIPPED [5] kivy/tests/test_image_provider.py:1019: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1032: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [2] kivy/tests/test_image_provider.py:1044: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1074: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1087: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [3] kivy/tests/test_image_provider.py:1112: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1125: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1149: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1163: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1216: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1240: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [2] kivy/tests/test_image_provider.py:1268: get_context().reload() fails on macOS CI with Shader: <fragment> failed to compile (gl:0)
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1307: Skipping because gl backend is set to mock
+R    SKIPPED [1] kivy/tests/test_image_provider.py:1316: Skipping because gl backend is set to mock
+R whole test_imageloader.py: 4 failed, 6 passed in 11.64s exit code 1 
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_ImageLoaderImageIO - AssertionError: ImageLoaderImageIO: 2078 passed, 129 skipped, 1668 failed
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_ImageLoaderPIL - AssertionError: ImageLoaderPIL: 3628 passed, 123 skipped, 449 failed
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_ImageLoaderSDL3 - AssertionError: ImageLoaderSDL3: 2954 passed, 0 skipped, 266 failed
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_missing_tests - AssertionError: False is not true : Missing ImageLoader test case: test_ImageLoaderThorvgSvg
+R old pics/big.gif                         1 frames, Pillow 60; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear-d0b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear-d1.gif                    1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear-d1b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear-d2.gif                    1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear-d2b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear-d3.gif                    1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear.png                       1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/clear.webp                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/opaque.avif                     1 frames, Pillow 8; 0 of 1 frames as Pillow; from memory the same
+R old pics/opaque.gif                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/opaque.png                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/opaque.webp                     1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/pages.tiff                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old pics/s-l.png                         1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s-rgb.png                       1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s-rgba.png                      1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s-semi.png                      1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R old pics/s-semi.webp                     1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R old pics/s.bmp                           1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s.gif                           1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s.icns                          1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s.ico                           1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s.jpg                           1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R old pics/s.tiff                          1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/s.webp                          1 frames, Pillow 1; as Pillow; from memory the same
+R old pics/semi.png                        1 frames, Pillow 8; 0 of 1 frames as Pillow; from memory the same
+R old pics/semi.webp                       1 frames, Pillow 8; 0 of 1 frames as Pillow; from memory the same
+R old pics/small.webp                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old kivy-image-loading.gif               1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R old kivy-simple_cv_joint_animated.gif    1 frames, Pillow 22; 1 of 1 frames as Pillow; from memory the same
+R SUITE old ImageLoaderImageIO: 2078 passed, 129 skipped, 1668 failed
+R SUITE old passed 2078 skipped 129 failed 1668
+R SUITE old ALPHA+png                    ok    16  skip    0  fail  512
+R SUITE old ALPHA+sgi                    ok     8  skip    0  fail  256
+R SUITE old ALPHA+tga                    ok     8  skip    0  fail  256
+R SUITE old BINARY+bmp                   ok    70  skip    0  fail    0
+R SUITE old BINARY+gif                   ok    70  skip    0  fail    0
+R SUITE old BINARY+ico                   ok     0  skip   70  fail    0
+R SUITE old BINARY+png                   ok   350  skip    0  fail    0
+R SUITE old BINARY+sgi                   ok    70  skip    0  fail    0
+R SUITE old BINARY+tga                   ok    70  skip    0  fail    0
+R SUITE old GRAY-ALPHA+png               ok    12  skip    0  fail  322
+R SUITE old GRAY-ALPHA+tga               ok    12  skip    0  fail  322
+R SUITE old GRAY-BINARY+png              ok   180  skip    0  fail    0
+R SUITE old GRAY-BINARY+tga              ok    90  skip    0  fail    0
+R SUITE old GRAY-OPAQUE+pgm              ok    74  skip    0  fail    0
+R SUITE old GRAY-OPAQUE+png              ok   148  skip    0  fail    0
+R SUITE old GRAY-OPAQUE+tga              ok    74  skip    0  fail    0
+R SUITE old OPAQUE+bmp                   ok   118  skip    0  fail    0
+R SUITE old OPAQUE+gif                   ok   118  skip    0  fail    0
+R SUITE old OPAQUE+ico                   ok     0  skip   59  fail    0
+R SUITE old OPAQUE+png                   ok   354  skip    0  fail    0
+R SUITE old OPAQUE+ppm                   ok    59  skip    0  fail    0
+R SUITE old OPAQUE+sgi                   ok    59  skip    0  fail    0
+R SUITE old OPAQUE+tga                   ok    59  skip    0  fail    0
+R SUITE old OPAQUE+tiff                  ok    59  skip    0  fail    0
+Fatal Python error: Illegal instruction
+R new pics/big.gif                         60 frames, Pillow 60; as Pillow; from memory the same
+R new pics/clear-d0b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R new pics/clear-d1.gif                    8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/clear-d1b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R new pics/clear-d2.gif                    8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/clear-d2b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R new pics/clear-d3.gif                    8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/clear.png                       1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R new pics/clear.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/opaque.avif                     1 frames, Pillow 8; 0 of 1 frames as Pillow; from memory the same
+R new pics/opaque.gif                      8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/opaque.png                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R new pics/opaque.webp                     8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/pages.tiff                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R new pics/s-l.png                         1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s-rgb.png                       1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s-rgba.png                      1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s-semi.png                      1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R new pics/s-semi.webp                     1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R new pics/s.bmp                           1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s.gif                           1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s.icns                          1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s.ico                           1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s.jpg                           1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R new pics/s.tiff                          1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/s.webp                          1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/semi.png                        1 frames, Pillow 8; 0 of 1 frames as Pillow; from memory the same
+R new pics/semi.webp                       8 frames, Pillow 8; 0 of 8 frames as Pillow; from memory the same
+R new pics/small.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R new kivy-image-loading.gif               8 frames, Pillow 8; as Pillow; from memory the same
+R new kivy-simple_cv_joint_animated.gif    22 frames, Pillow 22; as Pillow; from memory the same
+R SUITE new ImageLoaderImageIO: 2078 passed, 129 skipped, 1668 failed
+R SUITE new passed 2078 skipped 129 failed 1668
+R SUITE new ALPHA+png                    ok    16  skip    0  fail  512
+R SUITE new ALPHA+sgi                    ok     8  skip    0  fail  256
+R SUITE new ALPHA+tga                    ok     8  skip    0  fail  256
+R SUITE new BINARY+bmp                   ok    70  skip    0  fail    0
+R SUITE new BINARY+gif                   ok    70  skip    0  fail    0
+R SUITE new BINARY+ico                   ok     0  skip   70  fail    0
+R SUITE new BINARY+png                   ok   350  skip    0  fail    0
+R SUITE new BINARY+sgi                   ok    70  skip    0  fail    0
+R SUITE new BINARY+tga                   ok    70  skip    0  fail    0
+R SUITE new GRAY-ALPHA+png               ok    12  skip    0  fail  322
+R SUITE new GRAY-ALPHA+tga               ok    12  skip    0  fail  322
+R SUITE new GRAY-BINARY+png              ok   180  skip    0  fail    0
+R SUITE new GRAY-BINARY+tga              ok    90  skip    0  fail    0
+R SUITE new GRAY-OPAQUE+pgm              ok    74  skip    0  fail    0
+R SUITE new GRAY-OPAQUE+png              ok   148  skip    0  fail    0
+R SUITE new GRAY-OPAQUE+tga              ok    74  skip    0  fail    0
+R SUITE new OPAQUE+bmp                   ok   118  skip    0  fail    0
+R SUITE new OPAQUE+gif                   ok   118  skip    0  fail    0
+R SUITE new OPAQUE+ico                   ok     0  skip   59  fail    0
+R SUITE new OPAQUE+png                   ok   354  skip    0  fail    0
+R SUITE new OPAQUE+ppm                   ok    59  skip    0  fail    0
+R SUITE new OPAQUE+sgi                   ok    59  skip    0  fail    0
+R SUITE new OPAQUE+tga                   ok    59  skip    0  fail    0
+R SUITE new OPAQUE+tiff                  ok    59  skip    0  fail    0
+R new empty data: ValueError No image to load at None
+R the same as before: pics/clear-d0b1.png pics/clear-d1b1.png pics/clear-d2b1.png pics/clear.png pics/opaque.avif pics/opaque.png pics/pages.tiff pics/s-l.png pics/s-rgb.png pics/s-rgba.png pics/s-semi.png pics/s-semi.webp pics/s.bmp pics/s.gif pics/s.icns pics/s.ico pics/s.jpg pics/s.tiff pics/s.webp pics/semi.png
+R more frames, first one as before: pics/big.gif pics/clear-d1.gif pics/clear-d2.gif pics/clear-d3.gif pics/clear.webp pics/opaque.gif pics/opaque.webp pics/semi.webp pics/small.webp kivy-image-loading.gif kivy-simple_cv_joint_animated.gif
+R other changes:
+R new gif files made by hand {'mac': 1429, 'pil': 1045, 'frames': 1579, 'files': 400, 'macfiles': 314}
+R new    not as expected: 5 6 6 1 [(2, None, False, False, (0, 0, 24, 18)), (0, None, True, True, (0, 1, 24, 6)), (3, 40, False, True, (9, 0, 10, 5)), (2, None, True, False, (1, 1, 6, 15)), (1, 5, False, True, (1, 5, 13, 11)), (1, None, False, True, (0, 3, 24, 14))]
+R new    not as expected: 7 4 4 0 [(2, None, True, False, (1, 3, 13, 2)), (1, 5, True, True, (6, 0, 16, 18)), (1, 5, False, False, (2, 4, 8, 4)), (1, 5, False, True, (9, 10, 6, 7))]
+R new    not as expected: 12 5 5 1 [(2, None, False, False, (0, 0, 24, 18)), (1, None, True, False, (14, 3, 5, 2)), (1, None, False, False, (6, 12, 7, 5)), (2, None, True, False, (1, 1, 3, 4)), (1, None, False, False, (9, 13, 9, 1))]
+R new    not as expected: 13 4 4 2 [(3, None, False, False, (0, 0, 24, 18)), (2, 40, True, False, (8, 7, 10, 3)), (2, None, False, False, (14, 16, 2, 1)), (3, None, True, True, (0, 0, 19, 15))]
+R new    not as expected: 14 2 2 0 [(3, None, False, False, (1, 1, 21, 17)), (1, None, True, True, (3, 4, 7, 6))]
+R new    not as expected: 19 2 2 0 [(2, None, False, True, (3, 6, 17, 4)), (1, 5, False, True, (2, 3, 4, 15))]
+R new cut off gif (8832 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: 2, 70%: 2, 90%: 4, 90%: 4, 98%: 5, 98%: 5, 100%: 6, 100%: 6
+R new one wrong byte in gif, 300 times: {'all frames, none blank': 297, 'all frames, some blank': 1, 'fewer frames, none blank': 2}
+R new cut off webp (4190 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: ValueError, 70%: ValueError, 90%: ValueError, 90%: ValueError, 98%: ValueError, 98%: ValueError, 100%: 6, 100%: 6
+R new one wrong byte in webp, 300 times: {'ValueError': 88, 'all frames, none blank': 191, 'fewer frames, none blank': 21}
+R new cut off webp (1518 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: ValueError, 70%: ValueError, 90%: ValueError, 90%: ValueError, 98%: ValueError, 98%: ValueError, 100%: 6, 100%: 6
+R new one wrong byte in webp, 300 times: {'ValueError': 38, 'all frames, none blank': 244, 'fewer frames, none blank': 18}
+R new speed still 32x32 png png | ImageIO 1 frames 0.20 ms PIL 1 frames 0.09 ms
+R new speed still 32x32 jpeg jpeg | ImageIO 1 frames 0.17 ms PIL 1 frames 0.10 ms
+R new speed still 500x500 png png | ImageIO 1 frames 7.19 ms PIL 1 frames 4.50 ms
+R new speed still 500x500 jpeg jpeg | ImageIO 1 frames 2.93 ms PIL 1 frames 2.65 ms
+R new speed still 2000x1500 png png | ImageIO 1 frames 83.47 ms PIL 1 frames 52.07 ms
+R new speed still 2000x1500 jpeg jpeg | ImageIO 1 frames 52.36 ms PIL 1 frames 42.08 ms
+R new speed 15 frames of 500x500 gif | ImageIO 15 frames 44.88 ms PIL 15 frames 19.54 ms
+R new speed 15 frames of 500x500 (lossy) webp | ImageIO 15 frames 96.38 ms PIL 15 frames 24.99 ms
+R new speed 30 frames of 500x500 gif | ImageIO 30 frames 86.69 ms PIL 30 frames 27.68 ms
+R new speed 30 frames of 500x500 (lossy) webp | ImageIO 30 frames 309.47 ms PIL 30 frames 59.15 ms
+R new speed 60 frames of 500x500 gif | ImageIO 60 frames 181.70 ms PIL 60 frames 74.19 ms
+R new speed 60 frames of 500x500 (lossy) webp | ImageIO 60 frames 851.21 ms PIL 60 frames 117.33 ms
+R new speed 60 frames of 500x500 (lossless) webp | ImageIO 60 frames 708.11 ms PIL 60 frames 113.25 ms
+R new speed 120 frames of 500x500 gif | ImageIO 120 frames 407.16 ms PIL 120 frames 127.80 ms
+R new speed 120 frames of 500x500 (lossy) webp | ImageIO 120 frames 3414.53 ms PIL 120 frames 249.59 ms
+R new speed 120 frames of 500x500 (lossless) webp | ImageIO 120 frames 2078.49 ms PIL 120 frames 192.22 ms
+R new speed 240 frames of 500x500 gif | ImageIO 240 frames 712.37 ms PIL 240 frames 324.00 ms
+R new speed 240 frames of 500x500 (lossy) webp | ImageIO 240 frames 9547.28 ms PIL 240 frames 317.00 ms
+R gil loading gif in a thread (60 frames, 5 ms) with ImageIO: the main thread waited at most 5 ms
+R gil loading gif in a thread (60 frames, 6672 ms) with PIL: the main thread waited at most 53 ms
+R gil loading webp in a thread (120 frames, 7 ms) with ImageIO: the main thread waited at most 7 ms
+R gil loading webp in a thread (120 frames, 185 ms) with PIL: the main thread waited at most 9 ms
+R new loading gif in a thread (60 frames, 156 ms) with ImageIO: the main thread waited at most 5 ms
+R new loading gif in a thread (60 frames, 5716 ms) with PIL: the main thread waited at most 70 ms
+R new loading webp in a thread (120 frames, 2741 ms) with ImageIO: the main thread waited at most 32 ms
+R new loading webp in a thread (120 frames, 194 ms) with PIL: the main thread waited at most 11 ms
+R old memory: gif from file in the main thread, 2000 more loads: +1.3 MB
+R old memory: gif from file in the thread thread, 2000 more loads: +1.2 MB
+R old memory: gif from memory in the main thread, 2000 more loads: +0.4 MB
+R old memory: gif from memory in the thread thread, 2000 more loads: +0.1 MB
+R old memory: webp from file in the main thread, 2000 more loads: +0.4 MB
+R old memory: webp from file in the thread thread, 2000 more loads: +1.1 MB
+R old memory: webp from memory in the main thread, 2000 more loads: +0.2 MB
+R old memory: webp from memory in the thread thread, 2000 more loads: +0.1 MB
+R old memory: png from file in the main thread, 2000 more loads: +1.1 MB
+R old memory: png from file in the thread thread, 2000 more loads: +1.1 MB
+R old memory: png from memory in the main thread, 2000 more loads: +0.1 MB
+R old memory: png from memory in the thread thread, 2000 more loads: +0.1 MB
+R new memory: gif from file in the main thread, 2000 more loads: +0.1 MB
+R new memory: gif from file in the thread thread, 2000 more loads: +0.0 MB
+R new memory: gif from memory in the main thread, 2000 more loads: +0.0 MB
+R new memory: gif from memory in the thread thread, 2000 more loads: +0.0 MB
+R new memory: webp from file in the main thread, 2000 more loads: +0.0 MB
+R new memory: webp from file in the thread thread, 2000 more loads: +0.0 MB
+R new memory: webp from memory in the main thread, 2000 more loads: +0.0 MB
+R new memory: webp from memory in the thread thread, 2000 more loads: +0.0 MB
+R new memory: png from file in the main thread, 2000 more loads: +0.0 MB
+R new memory: png from file in the thread thread, 2000 more loads: +0.0 MB
+R new memory: png from memory in the main thread, 2000 more loads: +0.0 MB
+R new memory: png from memory in the thread thread, 2000 more loads: +0.0 MB
+R old: 
+R new: 

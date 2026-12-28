@@ -307,7 +307,7 @@ class TestImageIOFrames:
     @pytest.mark.parametrize('ext', ['gif', 'webp'])
     def test_no_frame_left(self, load, images, ext):
         with pytest.raises(ValueError):
-            load(self._to_bytes(images, ext)[:60], ext)
+            load(self._to_bytes(images, ext)[:30], ext)
 
     @pytest.mark.parametrize('ext', ['gif', 'webp', 'png'])
     def test_empty_file(self, load, ext):

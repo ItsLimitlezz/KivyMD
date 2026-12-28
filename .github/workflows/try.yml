@@ -12,8 +12,5 @@ jobs:
       - uses: actions/setup-python@v7
         with: {python-version: "3.13"}
       - run: bash t/setup.sh
-      - run: bash t/variants.sh
-      - run: bash t/measure.sh
-      - run: bash t/leak.sh
-        timeout-minutes: 8
-        continue-on-error: true
+      - run: bash t/variants2.sh
+      - run: bash t/measure2.sh
