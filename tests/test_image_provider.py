@@ -11,9 +11,11 @@ Tests the new provider selection capabilities added in Kivy 3.0.0:
 
 import gc
 import os
+import weakref
 import zipfile
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+from io import BytesIO
 from pathlib import Path
 from threading import Thread
 from time import monotonic
@@ -31,6 +33,37 @@ def kivy_window():
     from kivy.core.window import Window
 
     yield Window
+
+
+@pytest.fixture
+def web_server(tmp_path):
+    """Serve tmp_path. Has the url and the list of requested paths."""
+
+    class Handler(SimpleHTTPRequestHandler):
+        def log_message(self, *args):
+            server.requests.append(self.path)
+
+    server = ThreadingHTTPServer(
+        ("127.0.0.1", 0), partial(Handler, directory=str(tmp_path))
+    )
+    server.url = f"http://127.0.0.1:{server.server_port}"
+    server.requests = []
+    Thread(
+        target=server.serve_forever, args=(0.01,), daemon=True
+    ).start()
+    yield server
+    server.shutdown()
+    server.server_close()
+
+
+def _wait_until(condition):
+    """Run the clock, the Loader needs it, until the condition is met."""
+    from kivy.clock import Clock
+
+    end = monotonic() + 20
+    while not condition():
+        assert monotonic() < end, "timeout"
+        Clock.tick()
 
 
 class TestAvailableProviders:
@@ -942,6 +975,198 @@ class TestZipLazyLoading:
         assert img.image.textures._zip is None
 
 
+@requires_graphics
+class TestLargeAnimation:
+    """An animation that needs too much memory for all its frames is decoded
+    while it plays, and doesn't keep the frames already shown."""
+
+    COLORS = [(i * 40, 0, 255 - i * 40) for i in range(6)]
+
+    @pytest.fixture(autouse=True)
+    def limit(self, monkeypatch, kivy_window):
+        """Set the limit in MB. Four frames need exactly 1 MB."""
+        from kivy.config import Config
+
+        def set_limit(value):
+            monkeypatch.setitem(Config["image"], "max_animation_size", value)
+
+        set_limit("1")
+        return set_limit
+
+    @pytest.fixture(params=["gif", "png", "webp"])
+    def path(self, request, tmp_path):
+        return self._save(tmp_path / f"image.{request.param}")
+
+    def _save(self, path, count=6):
+        PILImage = pytest.importorskip("PIL.Image")
+        frames = [
+            PILImage.new("RGB", (256, 256), c) for c in self.COLORS[:count]
+        ]
+        frames[0].save(
+            path, save_all=True, append_images=frames[1:], lossless=True
+        )
+        return str(path)
+
+    @staticmethod
+    def _load(path, **kwargs):
+        from kivy.core.image import Image as CoreImage
+
+        return CoreImage(
+            path, image_provider="pil", anim_delay=-1, nocache=True, **kwargs
+        )
+
+    @staticmethod
+    def _get_color(texture):
+        return tuple(texture.pixels[:3])
+
+    @pytest.mark.parametrize(
+        "count, limit_in_mb, streamed",
+        [(4, "1", False), (5, "1", True), (5, "2", False), (5, "0", False)],
+    )
+    def test_limit(self, tmp_path, limit, count, limit_in_mb, streamed):
+        limit(limit_in_mb)
+        path = self._save(tmp_path / "image.gif", count)
+        img = self._load(path)
+        decoded = [data is not None for data in img.image._data]
+        assert decoded == [True] + [not streamed] * (count - 1)
+        colors = [self._get_color(t) for t in img.image.textures]
+        assert colors == self.COLORS[:count]
+
+    def test_one_large_image(self, tmp_path):
+        """The limit isn't for an image with one frame."""
+        PILImage = pytest.importorskip("PIL.Image")
+        path = tmp_path / "image.png"
+        PILImage.new("RGB", (600, 600), self.COLORS[1]).save(path)
+        img = self._load(str(path))
+        assert isinstance(img.image.textures, list)
+        assert self._get_color(img.texture) == self.COLORS[1]
+
+    def test_frames_in_any_order(self, path):
+        textures = self._load(path).image.textures
+        assert len(textures) == 6
+        for i in (0, 1, 2, 5, 3, 3, 4, 0, 5, -1, -6, 1):
+            assert self._get_color(textures[i]) == self.COLORS[i]
+        colors = [self._get_color(texture) for texture in textures[4:1:-2]]
+        assert colors == self.COLORS[4:1:-2]
+        for i in (6, -7):
+            with pytest.raises(IndexError):
+                textures[i]
+
+    def test_shown_frames_are_dropped(self, path):
+        img = self._load(path)
+        assert self._get_color(img.texture) == self.COLORS[0]
+        img._anim()
+        shown = []
+        for i in (1, 2, 3, 4, 5, 0, 1):
+            img._anim()
+            assert self._get_color(img.texture) == self.COLORS[i]
+            shown.append(weakref.ref(img.texture))
+        gc.collect()
+        # The first frame starts each round.
+        assert [i for i, ref in enumerate(shown) if ref()] == [5, 6]
+        assert img.image._data[1:] == [None] * 5
+
+    def test_two_images_play_one_file(self, path):
+        """Each image has its own position in the file. With only one, both
+        would start from the first frame for every frame they show."""
+        from kivy.core.image import Image as CoreImage
+
+        first = self._load(path)
+        read_frames = Mock(wraps=first.image._read_frames)
+        first.image._read_frames = read_frames
+        second = CoreImage(first.image, anim_delay=-1)
+        first.texture, second.texture
+        for i in range(3):
+            first._anim()
+        for i in range(3):
+            first._anim()
+            second._anim()
+            assert self._get_color(first.texture) == self.COLORS[3 + i]
+            assert self._get_color(second.texture) == self.COLORS[i]
+        assert read_frames.call_count == 2
+
+    def test_another_file(self, tmp_path):
+        """The image doesn't go on with the frames of its previous file."""
+        img = self._load(self._save(tmp_path / "a.gif"))
+        img.texture
+        img._anim()
+        img._anim()
+        self.COLORS = self.COLORS[::-1]
+        img.filename = self._save(tmp_path / "b.gif")
+        img._anim()
+        assert self._get_color(img.texture) == self.COLORS[2]
+
+    def test_file_is_gone(self, path):
+        textures = self._load(path).image.textures
+        os.unlink(path)
+        assert self._get_color(textures[4]) == self.COLORS[4]
+        assert self._get_color(textures[2]) == self.COLORS[2]
+
+    def test_from_memory(self, path):
+        from kivy.core.image import Image as CoreImage
+
+        with open(path, "rb") as file:
+            data = BytesIO(file.read())
+        img = CoreImage(
+            data, ext=path.rpartition(".")[2], image_provider="pil",
+            anim_delay=-1
+        )
+        assert img.image._data[1:] == [None] * 5
+        assert self._get_color(img.image.textures[4]) == self.COLORS[4]
+        assert self._get_color(img.image.textures[2]) == self.COLORS[2]
+
+    @pytest.mark.parametrize("error", [None, OSError("broken")])
+    def test_damaged_frame(self, path, monkeypatch, error):
+        """Only the frames before a damaged one are played."""
+        from kivy.core import image as core_image
+
+        img = self._load(path)
+        read_frames = img.image._read_frames
+
+        def read_until_damaged():
+            yield from list(read_frames())[:3]
+            if error is not None:
+                raise error
+
+        img.image._read_frames = read_until_damaged
+        warnings = []
+        monkeypatch.setattr(core_image.Logger, "warning", warnings.append)
+        img.texture
+        colors = []
+        for _ in range(8):
+            img._anim()
+            colors.append(self._get_color(img.texture))
+        assert colors == [self.COLORS[i] for i in (0, 1, 2, 0, 1, 2, 0, 1)]
+        assert len(img.image.textures) == 3
+        if error is not None:
+            warning, = warnings
+            assert "frame 3 " in warning and "broken" in warning
+
+    def test_keep_data(self, path):
+        img = self._load(path, keep_data=True)
+        img.texture
+        img.image.textures[3]
+        color = tuple(round(c * 255) for c in img.read_pixel(0, 0)[:3])
+        assert color == self.COLORS[0]
+        assert img.image._data[3] is None
+
+    @pytest.mark.parametrize("remote", [False, True])
+    def test_async_image(self, tmp_path, web_server, remote):
+        from kivy.uix.image import AsyncImage
+
+        path = self._save(tmp_path / "image.gif")
+        if remote:
+            path = f"{web_server.url}/image.gif"
+        widget = AsyncImage(
+            source=path, image_provider="pil", nocache=True, anim_delay=-1
+        )
+        _wait_until(lambda: widget._coreimage.loaded)
+        for _ in range(8):
+            i = widget._coreimage.anim_index
+            widget._coreimage._anim()
+            assert self._get_color(widget.texture) == self.COLORS[i]
+
+
 class TestTextureReload:
     """Images must look the same after the graphics context is reloaded."""
 
@@ -979,41 +1204,11 @@ class TestTextureReload:
     def _get_colors(textures):
         return [tuple(texture.pixels[:3]) for texture in textures]
 
-    @pytest.fixture
-    def web_server(self, tmp_path):
-        """Serve tmp_path. Has the url and the list of requested paths."""
-
-        class Handler(SimpleHTTPRequestHandler):
-            def log_message(self, *args):
-                server.requests.append(self.path)
-
-        server = ThreadingHTTPServer(
-            ("127.0.0.1", 0), partial(Handler, directory=str(tmp_path))
-        )
-        server.url = f"http://127.0.0.1:{server.server_port}"
-        server.requests = []
-        Thread(
-            target=server.serve_forever, args=(0.01,), daemon=True
-        ).start()
-        yield server
-        server.shutdown()
-        server.server_close()
-
-    @staticmethod
-    def _wait_until(condition):
-        """Run the clock, the Loader needs it, until the condition is met."""
-        from kivy.clock import Clock
-
-        end = monotonic() + 20
-        while not condition():
-            assert monotonic() < end, "timeout"
-            Clock.tick()
-
     def _load_url(self, url, **kwargs):
         from kivy.loader import Loader
 
         image = Loader.image(url, **kwargs)
-        self._wait_until(lambda: image.loaded)
+        _wait_until(lambda: image.loaded)
         return image.image.textures
 
     @pytest.mark.parametrize("ext", ["gif", "GIF", "png", "tiff", "webp"])
@@ -1068,7 +1263,7 @@ class TestTextureReload:
             textures = img.image.textures
 
         reload_graphics()
-        self._wait_until(lambda: all(texture.id for texture in textures))
+        _wait_until(lambda: all(texture.id for texture in textures))
         assert self._get_colors(textures) == self.COLORS
 
     def test_unknown_size(self, tmp_path, reload_graphics):
@@ -1118,9 +1313,40 @@ class TestTextureReload:
         web_server.requests.clear()
 
         reload_graphics()
-        self._wait_until(lambda: all(texture.id for texture in textures))
+        _wait_until(lambda: all(texture.id for texture in textures))
         assert self._get_colors(textures) == self.COLORS
         assert len(web_server.requests) == 1
+
+    @pytest.mark.parametrize("remote", [False, True])
+    def test_large_animation(
+        self, tmp_path, reload_graphics, monkeypatch, web_server, remote
+    ):
+        """The shown frame comes back, and the next one follows, without
+        decoding all the frames before again."""
+        PILImage = pytest.importorskip("PIL.Image")
+        from kivy.config import Config
+        from kivy.core.image import Image as CoreImage
+
+        monkeypatch.setitem(Config["image"], "max_animation_size", "1")
+        colors = [(i * 40, 0, 255 - i * 40) for i in range(6)]
+        frames = [PILImage.new("RGB", (256, 256), color) for color in colors]
+        path = str(tmp_path / "image.gif")
+        frames[0].save(path, save_all=True, append_images=frames[1:])
+        if remote:
+            url = f"{web_server.url}/image.gif"
+            textures = self._load_url(url, image_provider="pil")
+        else:
+            img = CoreImage(path, image_provider="pil", anim_delay=-1)
+            textures = img.image.textures
+        used = [textures[0], textures[4]]
+        read_frames = Mock(wraps=textures.loader._read_frames)
+        textures.loader._read_frames = read_frames
+
+        reload_graphics()
+        _wait_until(lambda: all(texture.id for texture in used))
+        assert self._get_colors(used) == [colors[0], colors[4]]
+        assert self._get_colors([textures[5]]) == colors[5:]
+        read_frames.assert_not_called()
 
     def test_two_images_of_one_url(
         self, tmp_path, reload_graphics, web_server
@@ -1136,7 +1362,7 @@ class TestTextureReload:
         web_server.requests.clear()
 
         reload_graphics()
-        self._wait_until(lambda: all(t.id for t in first + second))
+        _wait_until(lambda: all(t.id for t in first + second))
         assert len({texture.id for texture in first + second}) == 6
         assert len(web_server.requests) == 1
         assert Cache.get("kv.loader", url) is None
@@ -1156,7 +1382,7 @@ class TestTextureReload:
         assert self._get_colors([region, nested]) == self.COLORS[:1] * 2
 
         reload_graphics()
-        self._wait_until(lambda: texture.id)
+        _wait_until(lambda: texture.id)
         assert self._get_colors([region, nested]) == self.COLORS[:1] * 2
         assert region.id == nested.id == texture.id
 
@@ -1171,18 +1397,18 @@ class TestTextureReload:
 
         path.unlink()
         reload_graphics()
-        self._wait_until(lambda: not Loader._client)
+        _wait_until(lambda: not Loader._client)
         assert [texture.id for texture in textures] == [0, 0, 0]
 
         # Now the file has only one frame.
         PILImage.new("RGB", (4, 4), self.COLORS[0]).save(path)
         reload_graphics()
-        self._wait_until(lambda: not Loader._client)
+        _wait_until(lambda: not Loader._client)
         assert [bool(t.id) for t in textures] == [True, False, False]
 
         path.write_bytes(frames)
         reload_graphics()
-        self._wait_until(lambda: all(texture.id for texture in textures))
+        _wait_until(lambda: all(texture.id for texture in textures))
         assert self._get_colors(textures) == self.COLORS
 
     def test_url_fails_while_loaded_again(self, kivy_window):
@@ -1229,12 +1455,12 @@ class TestTextureReload:
         hidden = path.rename(tmp_path / "hidden.gif")
         with pytest.raises(OSError):
             reload_graphics()
-        self._wait_until(lambda: not Loader._client)
+        _wait_until(lambda: not Loader._client)
         assert not texture.id
 
         hidden.rename(path)
         reload_graphics()
-        self._wait_until(lambda: not Loader._client)
+        _wait_until(lambda: not Loader._client)
         assert self._get_colors([texture]) == self.COLORS[:1]
 
     def test_region_observer_of_url(
@@ -1256,12 +1482,12 @@ class TestTextureReload:
 
         hidden = path.rename(tmp_path / "hidden.gif")
         reload_graphics()
-        self._wait_until(lambda: not Loader._client)
+        _wait_until(lambda: not Loader._client)
         observer.assert_not_called()
 
         hidden.rename(path)
         reload_graphics()
-        self._wait_until(lambda: not Loader._client)
+        _wait_until(lambda: not Loader._client)
         observer.assert_called_once_with(region)
         assert self._get_colors([region]) == [(255, 255, 255)]
 
@@ -1295,7 +1521,7 @@ class TestTextureReload:
         draw_pixel(1)
         observer.assert_not_called()
 
-        self._wait_until(lambda: not Loader._client)
+        _wait_until(lambda: not Loader._client)
         observer.assert_called_once_with(fbos[0])
         for fbo in fbos:
             fbo.draw()

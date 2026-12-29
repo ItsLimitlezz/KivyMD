@@ -1,4 +1,4 @@
-name: gif
+name: lazy
 on: push
 permissions: {contents: read}
 jobs:
@@ -12,4 +12,4 @@ jobs:
       - uses: actions/setup-python@v7
         with: {python-version: "3.13"}
       - run: bash t/setup.sh
-      - run: bash t/variants6.sh
+      - run: bash t/variants7.sh

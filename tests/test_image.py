@@ -339,12 +339,9 @@ class TestImageIOFrames:
 
     @pytest.mark.parametrize('ext', ['gif', 'webp'])
     def test_memory_limit(self, load, images, ext, monkeypatch):
-        """If the frames need too much memory, only the first one is loaded."""
+        """If the frames need too much memory, only the first one is loaded.
+        The others are decoded while the animation plays."""
         from kivy.config import Config
-        from kivy.core.image import img_imageio
-
-        warnings = []
-        monkeypatch.setattr(img_imageio.Logger, 'warning', warnings.append)
 
         def set_limit(value):
             monkeypatch.setitem(Config['image'], 'max_animation_size', value)
@@ -356,15 +353,15 @@ class TestImageIOFrames:
 
         set_limit('1')
         self._assert_frames(load(four_frames, ext), images[:4])
-        assert not warnings
 
         image = load(five_frames, ext)
-        self._assert_frames(image, images[:1])
-        warning, = warnings
-        assert f'<{image.filename}>' in warning
-        assert '5 frames need 2 MB' in warning
-        assert 'limit is 1 MB' in warning
-        assert '[image] max_animation_size' in warning
+        assert image._data[1:] == [None] * 4
+        if not image._inline:
+            # Nothing keeps the file open, and it isn't needed anymore.
+            os.unlink(image.filename)
+        for _ in range(2):
+            image._data = list(image._read_frames())
+            self._assert_frames(image, images)
 
         for value in ('2', '0'):  # 0 is no limit
             set_limit(value)
@@ -375,7 +372,6 @@ class TestImageIOFrames:
         images = [images[0].resize((520, 520))]
         data = self._to_bytes(images, ext)
         self._assert_frames(load(data, ext), images)
-        assert len(warnings) == 1
 
     def test_pages_are_not_frames(self, load, images):
         data = self._to_bytes(images, 'tiff')

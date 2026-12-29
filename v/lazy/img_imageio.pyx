@@ -16,12 +16,11 @@ Image loader implementation based on CoreGraphics OSX framework.
 
 __all__ = ('ImageLoaderImageIO', )
 
+from functools import partial
 from io import BytesIO
 
-from kivy.config import Config
 from kivy.core.image import (
     ImageLoaderBase, ImageData, ImageLoader, _is_animated_webp)
-from kivy.logger import Logger
 
 from libcpp cimport bool
 from libc.stdlib cimport free
@@ -167,35 +166,28 @@ cdef extern from "img_imageio_implem.mm":
     bool kivy_imageio_is_gif(CGImageSourceRef source) nogil
 
 
-def is_too_large(count, width, height, name):
-    # All frames of an animation are in memory at once, and they aren't
-    # compressed there. If they need too much, only the first frame is loaded.
-    limit = Config.getdefaultint('image', 'max_animation_size', 256)
-    size = -(-count * width * height * 4 // 1024 ** 2)  # in MB, rounded up
-    if count == 1 or limit <= 0 or size <= limit:
-        return False
-    Logger.warning(
-        f'Image: imageio only loads the first frame of the animation <{name}>, '
-        f'because all {count} frames need {size} MB of memory. The limit is '
-        f'{limit} MB, see [image] max_animation_size in the configuration. '
-        "image_provider='pil' has no limit, but needs Pillow."
-    )
-    return True
+def count_images(bytes _url, bytes _data=None):
+    # Return the number of frames.
+    cdef CGImageSourceRef source = c_create_image_source(_url, _data)
+    if source == NULL:
+        return 0
+    try:
+        # Other formats also have files with many images, but those are pages
+        # (tiff) or sizes (ico). For webp, there is read_animated_webp().
+        if kivy_imageio_is_gif(source):
+            return CGImageSourceGetCount(source)
+        return 1
+    finally:
+        CFRelease(source)
 
 
-def load_image_data(bytes _url, bytes _data=None, name=None):
-    # Return a list of (width, height, format, pixels), one for each frame.
-    cdef size_t width, height, index, count = 1
+def read_images(size_t count, bytes _url, bytes _data=None):
+    # Yield (width, height, format, pixels) for each frame.
+    cdef size_t width, height, index
     cdef char *r_data = NULL
     cdef CGImageSourceRef source = c_create_image_source(_url, _data)
     if source == NULL:
-        raise ValueError("No image to load at {}".format(_url))
-
-    frames = []
-    # Other formats also have files with many images, but those are pages
-    # (tiff) or sizes (ico). For webp, there is load_animated_webp().
-    if kivy_imageio_is_gif(source):
-        count = CGImageSourceGetCount(source)
+        return
     try:
         for index in range(count):
             with nogil:
@@ -203,19 +195,15 @@ def load_image_data(bytes _url, bytes _data=None, name=None):
             if r_data == NULL:
                 # Keep the frames before a damaged one.
                 break
-            frames.append((width, height, 'rgba', r_data[:width * height * 4]))
+            pixels = r_data[:width * height * 4]
             free(r_data)
-            if False:
-                break
+            yield width, height, 'rgba', pixels
     finally:
         CFRelease(source)
-    if not frames:
-        raise ValueError("No image to load at {}".format(_url))
-    return frames
 
 
-def load_animated_webp(bytes _data, name=None):
-    # Return a list of frames like load_image_data().
+def read_animated_webp(bytes _data, images):
+    # Yield the same as read_images() for the images of split_animated_webp().
     # ImageIO can load them too, but it decodes all earlier frames again for
     # each frame. So give it one frame after the other, and draw them over
     # each other here.
@@ -229,11 +217,6 @@ def load_animated_webp(bytes _data, name=None):
     cdef char *corner
     cdef CGImageSourceRef source
 
-    images = list(split_animated_webp(_data))
-    if is_too_large(len(images), canvas_width, canvas_height, name):
-        del images[1:]
-
-    frames = []
     length = stride * canvas_height
     canvas = <char *>calloc(length, 1)
     if canvas == NULL:
@@ -257,16 +240,12 @@ def load_animated_webp(bytes _data, name=None):
             with nogil:
                 c_draw_frame(corner, stride, pixels, width, height, blend)
                 free(pixels)
-            frames.append(
-                (canvas_width, canvas_height, 'rgba', canvas[:length]))
+            yield canvas_width, canvas_height, 'rgba', canvas[:length]
             if flags & 1:
                 for y in range(height):
                     memset(corner + y * stride, 0, width * 4)
     finally:
         free(canvas)
-    if not frames:
-        raise ValueError("No image to load")
-    return frames
 
 
 def split_animated_webp(data):
@@ -511,18 +490,42 @@ class ImageLoaderImageIO(ImageLoaderBase):
 
     def load(self, filename):
         # FIXME: if the filename is unicode, the loader is failing.
+        url = data = None
         if self._inline:
             data = filename.read()
-            if _is_animated_webp(None, BytesIO(data), 0):
-                frames = load_animated_webp(data, self.filename)
-            else:
-                frames = load_image_data(None, data, self.filename)
-        elif _is_animated_webp(filename, None, None):
-            with open(filename, 'rb') as file:
-                frames = load_animated_webp(file.read(), filename)
+            is_webp = _is_animated_webp(None, BytesIO(data), 0)
         else:
-            frames = load_image_data(filename.encode('utf-8'), None, filename)
-        return [ImageData(*frame, source=filename) for frame in frames]
+            url = filename.encode('utf-8')
+            is_webp = _is_animated_webp(filename, None, None)
+
+        def read_file():
+            with open(filename, 'rb') as file:
+                return file.read()
+
+        def read_frames(read, *args):
+            for frame in read(*args):
+                yield ImageData(*frame, source=filename)
+
+        if is_webp:
+            if data is None:
+                data = read_file()
+            images = list(split_animated_webp(data))
+            count = len(images)
+            reader = partial(read_frames, read_animated_webp, data, images)
+        else:
+            count = count_images(url, data)
+            reader = partial(read_frames, read_images, count, url, data)
+
+        def get_reader():
+            if data is None:
+                return partial(
+                    read_frames, read_images, count, None, read_file())
+            return reader
+
+        frames = self._load_frames(count, reader(), get_reader)
+        if not frames:
+            raise ValueError(f'No image to load at {filename}')
+        return frames
 
     @staticmethod
     def can_save(fmt, is_bytesio_like):

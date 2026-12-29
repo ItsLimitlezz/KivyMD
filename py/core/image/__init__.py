@@ -295,12 +295,17 @@ In KV language::
         source: 'anim.webp'
         image_provider: 'pil'
 
-The ``imageio`` provider keeps all frames of ``gif`` and ``webp`` files in
-memory. If they need more than 256 MB, like 33 frames of 1920x1080, it only
-loads the first one. The limit is the ``max_animation_size`` option in the
-``image`` section of the configuration, see :mod:`kivy.config`.
-
 If only the first frame was loaded, Kivy logs a warning.
+
+Large animations
+~~~~~~~~~~~~~~~~
+
+The ``imageio`` and ``pil`` providers load all frames of an animation at once,
+so that playing it takes hardly any time. If the frames need more than 256 MB
+of memory, like 33 frames of 1920x1080, they are decoded while the animation
+plays instead, and frames already shown are dropped. The limit is the
+``max_animation_size`` option in the ``image`` section of the configuration,
+see :mod:`kivy.config`.
 
 '''
 import os
@@ -336,6 +341,7 @@ def _parse_uri_params(params_str):
             result[key] = val
     return result
 
+from kivy.config import Config
 from kivy.event import EventDispatcher
 from kivy.core import core_register_libs, load_with_provider_selection, \
     get_provider_modules, make_provider_tuple
@@ -350,6 +356,7 @@ import zipfile
 from collections.abc import Sequence
 from functools import partial
 from io import BytesIO
+from itertools import islice
 
 # late binding
 Texture = TextureRegion = None
@@ -496,6 +503,11 @@ class ImageLoaderBase(object):
     _reload_filename = None
     # Where Texture.reload() finds the image, if that isn't `filename`.
 
+    _read_frames = None
+    # Returns an iterator over all frames, if they are decoded while the
+    # animation plays. Then `_data` only has the first one, and None for the
+    # others.
+
     def __init__(self, filename, **kwargs):
         self._mipmap = kwargs.get('mipmap', False)
         self.keep_data = kwargs.get('keep_data', False)
@@ -513,6 +525,35 @@ class ImageLoaderBase(object):
     def load(self, filename):
         '''Load an image'''
         return None
+
+    def _load_frames(self, count, frames, get_reader):
+        '''(internal) Return the value of :meth:`load` for an animated image.
+
+        :Parameters:
+            `count`: int
+                The number of frames.
+            `frames`: iterator
+                Yields an :class:`ImageData` for each frame.
+            `get_reader`: callable
+                Only called if the frames need too much memory. Returns a
+                function that returns a new iterator like `frames`. It can't
+                use the file, which may be gone while the animation plays.
+        '''
+        data = list(islice(frames, 1))
+        if not data or count == 1:
+            return data
+        # All frames would be in memory at once, and not compressed.
+        limit = Config.getdefaultint('image', 'max_animation_size', 256)
+        width, height = data[0].size
+        size = -(-count * width * height * 4 // 1024 ** 2)  # in MB, rounded up
+        if limit <= 0 or size <= limit:
+            data.extend(frames)
+            return data
+        Logger.debug(
+            f'Image: decode the {count} frames of <{self.filename}> while '
+            f'they are shown, all together need {size} MB')
+        self._read_frames = get_reader()
+        return data + [None] * (count - 1)
 
     @staticmethod
     def can_save(fmt, is_bytesio_like=False):
@@ -562,6 +603,9 @@ class ImageLoaderBase(object):
         return texture
 
     def populate(self):
+        if self._read_frames is not None:
+            self._textures = _StreamedTextures(self)
+            return
         self._textures = []
         fname = self.filename
         if __debug__:
@@ -610,7 +654,9 @@ class ImageLoaderBase(object):
         .. versionchanged:: 3.0.0
             For zip image sequences, this returns a read-only
             :class:`collections.abc.Sequence` that decodes and uploads
-            frames lazily on first access.
+            frames lazily on first access. For animated images that need more
+            memory than ``max_animation_size`` in the ``image`` section of
+            :mod:`kivy.config`, it also drops the frames already shown.
         '''
         if self._textures is None:
             self.populate()
@@ -760,6 +806,81 @@ class _LazyZipTextures(Sequence):
         if z is not None:
             z.close()
             self._zip = None
+
+
+class _StreamedTextures(Sequence):
+    '''Textures of an animation that needs too much memory for all its frames.
+    They are decoded one after the other, and only the first one and the last
+    one that was used are kept.
+    '''
+
+    def __init__(self, loader, first=None):
+        self.loader = loader
+        self._first = first or loader._get_texture(0, lambda: loader._data[0])
+        self._texture = self._first
+        self._index = 0
+        self._frames = None
+        self._next = 0
+
+    def copy(self):
+        '''Return the same textures with an own position. Two images that show
+        different frames would start from the first frame all the time.
+        '''
+        return _StreamedTextures(self.loader, self._first)
+
+    def __len__(self):
+        return len(self.loader._data)
+
+    def __getitem__(self, index):
+        if isinstance(index, slice):
+            return [self[i] for i in range(*index.indices(len(self)))]
+        if index < 0:
+            index += len(self)
+        if index < 0 or index >= len(self):
+            raise IndexError('texture index out of range')
+
+        if index == 0:
+            return self._first
+        if index != self._index:
+            imagedata = self._read_frame(index)
+            if imagedata is None:
+                return self._first
+            self._texture = self._create_texture(imagedata)
+            self._index = index
+        return self._texture
+
+    def _read_frame(self, index):
+        if self._frames is None or index < self._next:
+            self._frames = self.loader._read_frames()
+            self._next = 0
+        try:
+            for imagedata in self._frames:
+                self._next += 1
+                if self._next > index:
+                    return imagedata
+        except Exception as e:
+            Logger.warning(
+                f'Image: Unable to load frame {self._next} of '
+                f'<{self.loader.filename}>: {e}')
+        # The rest of the file is damaged: play the frames before.
+        self._frames = None
+        del self.loader._data[max(self._next, 1):]
+        return None
+
+    def _create_texture(self, imagedata):
+        # Without a source, Texture.reload() creates an empty texture. The
+        # other way is to decode all frames up to this one again.
+        imagedata.source = None
+        texture = Texture.create_from_data(
+            imagedata, mipmap=self.loader._mipmap)
+        if imagedata.flip_vertical:
+            texture.flip_vertical()
+        texture.add_reload_observer(partial(self._reload, imagedata))
+        return texture
+
+    @staticmethod
+    def _reload(imagedata, texture):
+        texture.blit_data(imagedata)
 
 
 class ImageLoader(object):
@@ -1145,6 +1266,7 @@ class Image(EventDispatcher):
         self._iteration_done = False
         self._image_provider = kwargs.get('image_provider', None)
         self._kv_image_uid = None
+        self._streamed = None
 
         # Accept os.PathLike (e.g. pathlib.Path) as a filename argument by
         # coercing to str; non-path args (Image, Texture, BytesIO, ...) are
@@ -1236,7 +1358,11 @@ class Image(EventDispatcher):
         textures = self.image.textures
         if self._anim_index >= len(textures):
             self._anim_index = 0
-        self._texture = self.image.textures[self._anim_index]
+        if isinstance(textures, _StreamedTextures):
+            if self._streamed is None:
+                self._streamed = textures.copy()
+            textures = self._streamed
+        self._texture = textures[self._anim_index]
         self.dispatch('on_texture')
         self._anim_index += 1
         self._anim_index %= len(self._image.textures)
@@ -1371,6 +1497,7 @@ class Image(EventDispatcher):
 
     def _set_image(self, image):
         self._image = image
+        self._streamed = None
         self._kv_image_uid = None
         if hasattr(image, 'filename'):
             self._filename = image.filename
