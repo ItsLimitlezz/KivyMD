@@ -12,4 +12,4 @@ jobs:
       - uses: actions/setup-python@v7
         with: {python-version: "3.13"}
       - run: bash t/setup.sh
-      - run: bash t/variants4.sh
+      - run: bash t/variants5.sh

@@ -20,6 +20,7 @@ from io import BytesIO
 
 from kivy.core.image import (
     ImageLoaderBase, ImageData, ImageLoader, _is_animated_webp)
+from kivy.logger import Logger
 
 from libcpp cimport bool
 from libc.stdlib cimport free
@@ -164,8 +165,24 @@ cdef extern from "img_imageio_implem.mm":
 
     bool kivy_imageio_is_gif(CGImageSourceRef source) nogil
 
+# All frames of an animation are in memory at once, and they aren't compressed
+# there. If they need more bytes than this, only the first frame is loaded.
+MAX_ANIMATION_SIZE = 512 * 1024 * 1024
 
-def load_image_data(bytes _url, bytes _data=None):
+
+def is_too_large(count, width, height, name):
+    size = count * width * height * 4
+    if count == 1 or size <= MAX_ANIMATION_SIZE:
+        return False
+    Logger.warning(
+        f'Image: imageio only loads the first frame of the animation <{name}>, '
+        f'because all {count} frames need {size // 1024 ** 2} MB of memory. To '
+        "play it anyway, use image_provider='pil', which needs Pillow."
+    )
+    return True
+
+
+def load_image_data(bytes _url, bytes _data=None, name=None):
     # Return a list of (width, height, format, pixels), one for each frame.
     cdef size_t width, height, index, count = 1
     cdef char *r_data = NULL
@@ -187,6 +204,8 @@ def load_image_data(bytes _url, bytes _data=None):
                 break
             frames.append((width, height, 'rgba', r_data[:width * height * 4]))
             free(r_data)
+            if index == 0 and is_too_large(count, width, height, name):
+                break
     finally:
         CFRelease(source)
     if not frames:
@@ -194,11 +213,11 @@ def load_image_data(bytes _url, bytes _data=None):
     return frames
 
 
-def load_animated_webp(bytes _data):
+def load_animated_webp(bytes _data, name=None):
     # Return a list of frames like load_image_data().
     # ImageIO can load them too, but it decodes all earlier frames again for
-    # each frame. So let it decode every frame as an image of its own, and
-    # draw them over each other here.
+    # each frame. So give it one frame after the other, and draw them over
+    # each other here.
     cdef size_t x, y, width, height, length
     cdef size_t canvas_width = int.from_bytes(_data[24:27], 'little') + 1
     cdef size_t canvas_height = int.from_bytes(_data[27:30], 'little') + 1
@@ -209,13 +228,17 @@ def load_animated_webp(bytes _data):
     cdef char *corner
     cdef CGImageSourceRef source
 
+    images = list(split_animated_webp(_data))
+    if is_too_large(len(images), canvas_width, canvas_height, name):
+        del images[1:]
+
     frames = []
     length = stride * canvas_height
     canvas = <char *>calloc(length, 1)
     if canvas == NULL:
         raise MemoryError()
     try:
-        for x, y, flags, image in split_animated_webp(_data):
+        for x, y, flags, image in images:
             source = c_create_image_source(None, image)
             if source == NULL:
                 break
@@ -233,7 +256,8 @@ def load_animated_webp(bytes _data):
             with nogil:
                 c_draw_frame(corner, stride, pixels, width, height, blend)
                 free(pixels)
-            frames.append((canvas_width, canvas_height, 'rgba', canvas[:length]))
+            frames.append(
+                (canvas_width, canvas_height, 'rgba', canvas[:length]))
             if flags & 1:
                 for y in range(height):
                     memset(corner + y * stride, 0, width * 4)
@@ -245,31 +269,32 @@ def load_animated_webp(bytes _data):
 
 
 def split_animated_webp(data):
-    # Yield the position, the flags and the image of each frame. The image is
-    # a webp file of its own:
+    # Yield the position and the flags of each frame, and an animated webp
+    # file with this frame only:
     # https://developers.google.com/speed/webp/docs/riff_container
-    def number(start, size=3):
-        return int.from_bytes(data[start:start + size], 'little')
+    def number(position, size):
+        return int.from_bytes(data[position:position + size], 'little')
 
-    profile = b''
+    header = None
     start = 12
-    while start + 8 <= len(data):
+    while True:
         size = number(start + 4, 4)
-        end = start + 8 + size
+        end = start + 8 + size + size % 2
         if end > len(data):
-            break
-        if data[start:start + 4] == b'ICCP':
-            profile = data[start:end + size % 2]
-        elif data[start:start + 4] == b'ANMF':
-            # The flags say if there is a color profile and transparency.
-            image = (
-                b'WEBPVP8X\x0a\0\0\0' + bytes([data[20] & 0x30, 0, 0, 0]) +
-                data[start + 14:start + 20] + profile + data[start + 24:end])
-            image = b'RIFF' + len(image).to_bytes(4, 'little') + image
+            return
+        if data[start:start + 4] == b'ANMF':
+            if header is None:
+                # What comes before the first frame, like a color profile.
+                header = data[30:start]
+            frame_size = data[start + 14:start + 20]
+            image = b''.join((
+                b'WEBP', data[12:24], frame_size, header,
+                data[start:start + 8], bytes(6), data[start + 14:end]))
             yield (
-                number(start + 8) * 2, number(start + 11) * 2,
-                data[start + 23], image)
-        start = end + size % 2
+                number(start + 8, 3) * 2, number(start + 11, 3) * 2,
+                number(start + 23, 1),
+                b'RIFF' + len(image).to_bytes(4, 'little') + image)
+        start = end
 
 
 cdef void c_draw_frame(
@@ -488,12 +513,12 @@ class ImageLoaderImageIO(ImageLoaderBase):
         if self._inline:
             data = filename.read()
             if _is_animated_webp(None, BytesIO(data), 0):
-                frames = load_animated_webp(data)
+                frames = load_animated_webp(data, self.filename)
             else:
-                frames = load_image_data(None, data)
+                frames = load_image_data(None, data, self.filename)
         elif _is_animated_webp(filename, None, None):
             with open(filename, 'rb') as file:
-                frames = load_animated_webp(file.read())
+                frames = load_animated_webp(file.read(), filename)
         else:
             frames = load_image_data(filename.encode('utf-8'))
         return [ImageData(*frame, source=filename) for frame in frames]
