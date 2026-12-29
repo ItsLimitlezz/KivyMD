@@ -143,7 +143,7 @@ elif what == 'real':
             b = []
             for _ in range(2): t = time.perf_counter(); k = cls('m', ext='webp', inline=True, rawdata=io.BytesIO(data), keep_data=True)._data; b.append(time.perf_counter() - t)
             r.append(f'{cls.__name__[11:]} {len(k)} frames {min(b) * 1000:.0f} ms'); q.append([rgba(x) for x in k])
-        far = max(max(abs(i - j) for i, j in zip(a[2][3::97], b[2][3::97])) for a, b in zip(*q))
+        far = max(max(abs(a[2][i] - (b[2][i] if i % 4 == 3 else round(b[2][i] * b[2][i | 3] / 255))) for i in range(0, len(b[2]), 97)) for a, b in zip(*q))
         say('webp', name, f'({len(data) // 1024} KB) |', *r, f'| largest difference {far}')
 elif what == 'empty':
     try: say('empty data:', len(get(Mac, b'', 'png')))
