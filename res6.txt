@@ -1,0 +1,327 @@
+completed success attempt 1 https://github.com/ItsLimitlezz/KivyMD/actions/runs/52231749912
+mac (macos-15-intel): completed success 161520947111
+mac (macos-26): completed success 161520947449
+== 161520947111 Image: macos-15
+R kivy 3.0.0.dev0 ec55c9bb130ecf1c3ec34846d029d2a046cfe9fd 20261228 Pillow 13.0.0
+R built:       13 of       13
+R one:  40 passed, 39 deselected in 0.43s exit code 0  
+R webp:  2 failed, 38 passed, 39 deselected in 0.40s exit code 1  test_damaged_last_frame[file] test_damaged_last_frame[memory] 
+R new:  4 failed, 36 passed, 39 deselected in 0.68s exit code 1  test_webp_frame_outside_of_the_image[file] test_webp_frame_outside_of_the_image[memory] test_incomplete_last_frame[file-webp] test_incomplete_last_frame[memory-webp] 
+R o1-no-header:  2 failed, 38 passed, 39 deselected in 0.51s exit code 1  test_webp_color_profile[file] test_webp_color_profile[memory] 
+R o10-old-size:  10 failed, 30 passed, 39 deselected in 0.68s exit code 1  test_animated_image[file-webp] test_animated_image[memory-webp] test_transparent_frame[file-webp] test_transparent_frame[memory-webp] test_webp_drawing_modes[file] test_webp_drawing_modes[memory] test_webp_color_profile[file] test_webp_color_profile[memory] test_webp_unknown_chunk[file] test_webp_unknown_chunk[memory] 
+R o2-never-blend:  8 failed, 32 passed, 39 deselected in 1.12s exit code 1  test_animated_image[file-webp] test_animated_image[memory-webp] test_transparent_frame[file-webp] test_transparent_frame[memory-webp] test_webp_drawing_modes[file] test_webp_drawing_modes[memory] test_webp_unknown_chunk[file] test_webp_unknown_chunk[memory] 
+R o3-always-blend:  2 failed, 38 passed, 39 deselected in 0.77s exit code 1  test_webp_drawing_modes[file] test_webp_drawing_modes[memory] 
+R o4-no-clear:  2 failed, 38 passed, 39 deselected in 0.59s exit code 1  test_webp_drawing_modes[file] test_webp_drawing_modes[memory] 
+R o5-no-bounds:  2 failed, 38 passed, 39 deselected in 0.45s exit code 1  test_webp_frame_outside_of_the_image[file] test_webp_frame_outside_of_the_image[memory] 
+R o6-no-place:  8 failed, 32 passed, 39 deselected in 0.77s exit code 1  test_animated_image[file-webp] test_animated_image[memory-webp] test_transparent_frame[file-webp] test_transparent_frame[memory-webp] test_webp_drawing_modes[file] test_webp_drawing_modes[memory] test_webp_unknown_chunk[file] test_webp_unknown_chunk[memory] 
+R o7-old-place:  10 failed, 30 passed, 39 deselected in 0.97s exit code 1  test_animated_image[file-webp] test_animated_image[memory-webp] test_transparent_frame[file-webp] test_transparent_frame[memory-webp] test_webp_drawing_modes[file] test_webp_drawing_modes[memory] test_webp_color_profile[file] test_webp_color_profile[memory] test_webp_unknown_chunk[file] test_webp_unknown_chunk[memory] 
+R o8-no-padding:  2 failed, 38 passed, 39 deselected in 1.05s exit code 1  test_webp_unknown_chunk[file] test_webp_unknown_chunk[memory] 
+R o9-incomplete:  40 passed, 39 deselected in 0.54s exit code 0  
+R whole test_image.py: 72 passed, 7 skipped in 2.27s exit code 0 
+R whole test_image_provider.py: 61 passed, 23 skipped in 1.81s exit code 0 
+R whole test_imageloader.py: 4 failed, 6 passed in 13.09s exit code 1 
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_ImageLoaderImageIO - AssertionError: ImageLoaderImageIO: 2078 passed, 129 skipped, 1668 failed
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_ImageLoaderPIL - AssertionError: ImageLoaderPIL: 3628 passed, 123 skipped, 449 failed
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_ImageLoaderSDL3 - AssertionError: ImageLoaderSDL3: 2954 passed, 0 skipped, 266 failed
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_missing_tests - AssertionError: False is not true : Missing ImageLoader test case: test_ImageLoaderThorvgSvg
+R lossless: the whole file the same with new and one, 6 frames
+R lossless, transparent: the whole file the same with new and one, 6 frames
+R lossy: the whole file the same with new and one, 6 frames
+R lossy, transparent: the whole file the same with new and one, 6 frames
+R new against one, 500 damaged files: {'the same': 483, 'the same beginning, then one has more': 16, 'different pictures': 1}
+R    the same beginning, then one has more: {'lossless: VP8L header': 1, 'lossless: size': 2, 'lossless: VP8L': 1, 'lossless: place': 1, 'lossless, transparent: place': 1, 'lossy: ALPH header': 1, 'lossy: VP8': 1, 'lossy: place': 1, 'lossy, transparent: VP8': 2, 'lossy, transparent: ALPH header': 1, 'lossy, transparent: VP8 header': 2, 'lossy, transparent: place': 1, 'lossy, transparent: size': 1}
+R    different pictures: {'lossless: VP8L': 1}
+R lossless: the whole file the same with new and webp, 6 frames
+R lossless, transparent: the whole file the same with new and webp, 6 frames
+R lossy: the whole file the same with new and webp, 6 frames
+R lossy, transparent: the whole file the same with new and webp, 6 frames
+R new against webp, 500 damaged files: {'the same': 332, 'the same beginning, then webp has more': 135, 'the same beginning, then webp has more, blank ones': 32, 'different pictures': 1}
+R    the same beginning, then webp has more: {'lossless: VP8L': 52, 'lossless: VP8L header': 1, 'lossless: size': 2, 'lossless: place': 1, 'lossless, transparent: VP8L': 41, 'lossless, transparent: place': 1, 'lossy: VP8': 8, 'lossy: ALPH': 6, 'lossy: ANIM': 1, 'lossy: ALPH header': 1, 'lossy: place': 1, 'lossy, transparent: ALPH': 6, 'lossy, transparent: VP8': 8, 'lossy, transparent: ALPH header': 2, 'lossy, transpa
+R    the same beginning, then webp has more, blank ones: {'lossless: VP8L': 5, 'lossless, transparent: VP8L': 20, 'lossy, transparent: ALPH': 5, 'lossy, transparent: VP8': 2}
+R    different pictures: {'lossless: VP8L': 1}
+R new opaque, no profile: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [69, 0, 1, 255, 75, 0, 1, 255]
+R new opaque, sRGB: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [69, 0, 1, 255, 75, 0, 1, 255]
+R new opaque, red and green swapped: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [0, 69, 1, 255, 0, 75, 1, 255]
+R new transparent, no profile: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [16, 0, 0, 60, 18, 0, 0, 60]
+R new transparent, sRGB: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [16, 0, 0, 60, 18, 0, 0, 60]
+R new transparent, red and green swapped: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [0, 16, 0, 60, 0, 18, 0, 60]
+R new unknown chunks done
+R new garbage after the end: True
+R new lossless: 4334 bytes, 5 frames; cut off everywhere: {'ValueError': 723}
+R new lossless, transparent: 4270 bytes, 5 frames; cut off everywhere: {'ValueError': 712}
+R new lossy: 2308 bytes, 5 frames; cut off everywhere: {'ValueError': 770}
+R new lossy, transparent: 2916 bytes, 5 frames; cut off everywhere: {'ValueError': 729}
+R new with EXIF and XMP: chunks [b'EXIF', b'XMP ', b'ICCP'] flags 0x3e the same frames: True
+R one opaque, no profile: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [69, 0, 1, 255, 75, 0, 1, 255]
+R one opaque, sRGB: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [69, 0, 1, 255, 75, 0, 1, 255]
+R one opaque, red and green swapped: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [0, 69, 1, 255, 0, 75, 1, 255]
+R one transparent, no profile: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [16, 0, 0, 60, 18, 0, 0, 60]
+R one transparent, sRGB: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [16, 0, 0, 60, 18, 0, 0, 60]
+R one transparent, red and green swapped: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [0, 16, 0, 60, 0, 18, 0, 60]
+R one unknown chunks done
+R one garbage after the end: True
+R one lossless: 4334 bytes, 5 frames; cut off everywhere: {'ValueError': 145, '1 frames': 140, '2 frames': 145, '3 frames': 145, '4 frames': 148}
+R one lossless, transparent: 4270 bytes, 5 frames; cut off everywhere: {'ValueError': 149, '1 frames': 142, '2 frames': 138, '3 frames': 144, '4 frames': 139}
+R one lossy: 2308 bytes, 5 frames; cut off everywhere: {'ValueError': 166, '1 frames': 147, '2 frames': 145, '3 frames': 154, '4 frames': 158}
+R one lossy, transparent: 2916 bytes, 5 frames; cut off everywhere: {'ValueError': 150, '1 frames': 136, '2 frames': 134, '3 frames': 148, '4 frames': 161}
+R one with EXIF and XMP: chunks [b'EXIF', b'XMP ', b'ICCP'] flags 0x3e the same frames: True
+R new webp files made by hand, lossless: 0 of 240 with another number of frames; largest difference to my own drawing, frames: {'0': 765, '1-3': 191}
+R new webp files made by hand, lossy: 0 of 240 with another number of frames; 
+R new pics/clear.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/opaque.webp                     8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/s-semi.webp                     1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R new pics/s.webp                          1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/semi.webp                       8 frames, Pillow 8; 0 of 8 frames as Pillow; from memory the same
+R new pics/small.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R new cut off webp (4190 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: ValueError, 70%: ValueError, 90%: ValueError, 90%: ValueError, 98%: ValueError, 98%: ValueError, 100%: 6, 100%: 6
+R new one wrong byte in webp, 300 times: {'ValueError': 88, 'all frames, none blank': 191, 'fewer frames, none blank': 21}
+R new cut off webp (1518 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: ValueError, 70%: ValueError, 90%: ValueError, 90%: ValueError, 98%: ValueError, 98%: ValueError, 100%: 6, 100%: 6
+R new one wrong byte in webp, 300 times: {'ValueError': 38, 'all frames, none blank': 244, 'fewer frames, none blank': 18}
+R webp webp files made by hand, lossless: 0 of 240 with another number of frames; largest difference to my own drawing, frames: {'0': 790, '1-3': 166}
+R webp webp files made by hand, lossy: 0 of 240 with another number of frames; 
+R webp pics/big.gif                         60 frames, Pillow 60; as Pillow; from memory the same
+R webp pics/clear-d0b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R webp pics/clear-d1.gif                    8 frames, Pillow 8; as Pillow; from memory the same
+R webp pics/clear-d1b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R webp pics/clear-d2.gif                    8 frames, Pillow 8; as Pillow; from memory the same
+R webp pics/clear-d2b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R webp pics/clear-d3.gif                    8 frames, Pillow 8; as Pillow; from memory the same
+R webp pics/clear.png                       1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R webp pics/clear.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R webp pics/opaque.avif                     1 frames, Pillow 8; 0 of 1 frames as Pillow; from memory the same
+R webp pics/opaque.gif                      8 frames, Pillow 8; as Pillow; from memory the same
+R webp pics/opaque.png                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R webp pics/opaque.webp                     8 frames, Pillow 8; as Pillow; from memory the same
+R webp pics/pages.tiff                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R webp pics/s-l.png                         1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s-rgb.png                       1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s-rgba.png                      1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s-semi.png                      1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R webp pics/s-semi.webp                     1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R webp pics/s.bmp                           1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s.gif                           1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s.icns                          1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s.ico                           1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s.jpg                           1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R webp pics/s.tiff                          1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s.webp                          1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/semi.png                        1 frames, Pillow 8; 0 of 1 frames as Pillow; from memory the same
+R webp pics/semi.webp                       8 frames, Pillow 8; 0 of 8 frames as Pillow; from memory the same
+R webp pics/small.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R webp kivy-image-loading.gif               8 frames, Pillow 8; as Pillow; from memory the same
+R webp kivy-simple_cv_joint_animated.gif    22 frames, Pillow 22; as Pillow; from memory the same
+R webp cut off gif (8832 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: 2, 70%: 2, 90%: 4, 90%: 4, 98%: 5, 98%: 5, 100%: 6, 100%: 6
+R webp one wrong byte in gif, 300 times: {'all frames, none blank': 297, 'all frames, some blank': 1, 'fewer frames, none blank': 2}
+R webp cut off webp (4190 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: ValueError, 70%: ValueError, 90%: 2, 90%: 2, 98%: 5, 98%: 5, 100%: 6, 100%: 6
+R webp one wrong byte in webp, 300 times: {'ValueError': 3, 'all frames, none blank': 271, 'all frames, some blank': 16, 'fewer frames, none blank': 10}
+R webp cut off webp (1518 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: 1, 30%: 1, 50%: 3, 50%: 3, 70%: 4, 70%: 4, 90%: 4, 90%: 4, 98%: 5, 98%: 5, 100%: 6, 100%: 6
+R webp one wrong byte in webp, 300 times: {'ValueError': 5, 'all frames, none blank': 262, 'fewer frames, none blank': 33}
+R one webp files made by hand, lossless: 0 of 240 with another number of frames; largest difference to my own drawing, frames: {'0': 790, '1-3': 166}
+R one webp files made by hand, lossy: 0 of 240 with another number of frames; 
+R one pics/clear.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R one pics/opaque.webp                     8 frames, Pillow 8; as Pillow; from memory the same
+R one pics/s-semi.webp                     1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R one pics/s.webp                          1 frames, Pillow 1; as Pillow; from memory the same
+R one pics/semi.webp                       8 frames, Pillow 8; 0 of 8 frames as Pillow; from memory the same
+R one pics/small.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R one cut off webp (4190 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: ValueError, 70%: ValueError, 90%: 2, 90%: 2, 98%: 5, 98%: 5, 100%: 6, 100%: 6
+R one one wrong byte in webp, 300 times: {'ValueError': 78, 'all frames, none blank': 191, 'fewer frames, none blank': 31}
+R one cut off webp (1518 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: 1, 30%: 1, 50%: 3, 50%: 3, 70%: 4, 70%: 4, 90%: 4, 90%: 4, 98%: 5, 98%: 5, 100%: 6, 100%: 6
+R one one wrong byte in webp, 300 times: {'ValueError': 11, 'all frames, none blank': 244, 'fewer frames, none blank': 45}
+R webp against new .json largest difference per frame: {'0': 174}
+R webp against new -webps.json largest difference per frame: {'0': 1531, '1': 224, '2-3': 157}
+R one against new .json largest difference per frame: {'0': 174}
+R one against new -webps.json largest difference per frame: {'0': 1531, '1': 224, '2-3': 157}
+R one webp video-like, 15 frames of 480x270 (61 KB) | ImageIO 15 frames 61 ms PIL 15 frames 32 ms | largest difference 0
+R one webp video-like, 30 frames of 480x270 (123 KB) | ImageIO 30 frames 99 ms PIL 30 frames 57 ms | largest difference 0
+R one webp video-like, 60 frames of 480x270 (251 KB) | ImageIO 60 frames 233 ms PIL 60 frames 124 ms | largest difference 0
+R one webp video-like, 120 frames of 480x270 (494 KB) | ImageIO 120 frames 560 ms PIL 120 frames 247 ms | largest difference 0
+R one webp sticker, 30 frames of 512x512 (201 KB) | ImageIO 30 frames 123 ms PIL 30 frames 86 ms | largest difference 0
+R one webp sticker, 90 frames of 512x512 (605 KB) | ImageIO 90 frames 307 ms PIL 90 frames 280 ms | largest difference 0
+R webp webp video-like, 15 frames of 480x270 (61 KB) | ImageIO 15 frames 60 ms PIL 15 frames 25 ms | largest difference 0
+R webp webp video-like, 30 frames of 480x270 (123 KB) | ImageIO 30 frames 88 ms PIL 30 frames 46 ms | largest difference 0
+R webp webp video-like, 60 frames of 480x270 (251 KB) | ImageIO 60 frames 217 ms PIL 60 frames 108 ms | largest difference 0
+R webp webp video-like, 120 frames of 480x270 (494 KB) | ImageIO 120 frames 414 ms PIL 120 frames 236 ms | largest difference 0
+R webp webp sticker, 30 frames of 512x512 (201 KB) | ImageIO 30 frames 107 ms PIL 30 frames 95 ms | largest difference 0
+R webp webp sticker, 90 frames of 512x512 (605 KB) | ImageIO 90 frames 318 ms PIL 90 frames 262 ms | largest difference 0
+R one webp video-like, 15 frames of 480x270 (61 KB) | ImageIO 15 frames 56 ms PIL 15 frames 29 ms | largest difference 0
+R one webp video-like, 30 frames of 480x270 (123 KB) | ImageIO 30 frames 92 ms PIL 30 frames 58 ms | largest difference 0
+R one webp video-like, 60 frames of 480x270 (251 KB) | ImageIO 60 frames 263 ms PIL 60 frames 129 ms | largest difference 0
+R one webp video-like, 120 frames of 480x270 (494 KB) | ImageIO 120 frames 484 ms PIL 120 frames 247 ms | largest difference 0
+R one webp sticker, 30 frames of 512x512 (201 KB) | ImageIO 30 frames 123 ms PIL 30 frames 96 ms | largest difference 0
+R one webp sticker, 90 frames of 512x512 (605 KB) | ImageIO 90 frames 372 ms PIL 90 frames 287 ms | largest difference 0
+R webp webp video-like, 15 frames of 480x270 (61 KB) | ImageIO 15 frames 58 ms PIL 15 frames 30 ms | largest difference 0
+R webp webp video-like, 30 frames of 480x270 (123 KB) | ImageIO 30 frames 89 ms PIL 30 frames 44 ms | largest difference 0
+R webp webp video-like, 60 frames of 480x270 (251 KB) | ImageIO 60 frames 205 ms PIL 60 frames 115 ms | largest difference 0
+R webp webp video-like, 120 frames of 480x270 (494 KB) | ImageIO 120 frames 361 ms PIL 120 frames 239 ms | largest difference 0
+R webp webp sticker, 30 frames of 512x512 (201 KB) | ImageIO 30 frames 91 ms PIL 30 frames 78 ms | largest difference 0
+R webp webp sticker, 90 frames of 512x512 (605 KB) | ImageIO 90 frames 298 ms PIL 90 frames 316 ms | largest difference 0
+R one loading webp in a thread (120 frames, 257 ms) with ImageIO: the main thread waited at most 11 ms
+R one loading webp in a thread (120 frames, 286 ms) with PIL: the main thread waited at most 13 ms
+R one memory: webp from file in the main thread, 2000 more loads: +0.4 MB
+R one memory: webp from file in the thread thread, 2000 more loads: +0.2 MB
+R one memory: webp from memory in the main thread, 2000 more loads: +0.0 MB
+R one memory: webp from memory in the thread thread, 2000 more loads: +0.0 MB
+R one six threads at once: 5215 loads, 0 wrong []
+== 161520947449 Image: macos-26-arm64
+R kivy 3.0.0.dev0 ec55c9bb130ecf1c3ec34846d029d2a046cfe9fd 20261228 Pillow 13.0.0
+R built:       13 of       13
+R one:  40 passed, 39 deselected in 0.24s exit code 0  
+R webp:  2 failed, 38 passed, 39 deselected in 0.37s exit code 1  test_damaged_last_frame[file] test_damaged_last_frame[memory] 
+R new:  4 failed, 36 passed, 39 deselected in 0.46s exit code 1  test_webp_frame_outside_of_the_image[file] test_webp_frame_outside_of_the_image[memory] test_incomplete_last_frame[file-webp] test_incomplete_last_frame[memory-webp] 
+R o1-no-header:  2 failed, 38 passed, 39 deselected in 0.38s exit code 1  test_webp_color_profile[file] test_webp_color_profile[memory] 
+R o10-old-size:  10 failed, 30 passed, 39 deselected in 0.40s exit code 1  test_animated_image[file-webp] test_animated_image[memory-webp] test_transparent_frame[file-webp] test_transparent_frame[memory-webp] test_webp_drawing_modes[file] test_webp_drawing_modes[memory] test_webp_color_profile[file] test_webp_color_profile[memory] test_webp_unknown_chunk[file] test_webp_unknown_chunk[memory] 
+R o2-never-blend:  8 failed, 32 passed, 39 deselected in 0.92s exit code 1  test_animated_image[file-webp] test_animated_image[memory-webp] test_transparent_frame[file-webp] test_transparent_frame[memory-webp] test_webp_drawing_modes[file] test_webp_drawing_modes[memory] test_webp_unknown_chunk[file] test_webp_unknown_chunk[memory] 
+R o3-always-blend:  2 failed, 38 passed, 39 deselected in 0.35s exit code 1  test_webp_drawing_modes[file] test_webp_drawing_modes[memory] 
+R o4-no-clear:  2 failed, 38 passed, 39 deselected in 0.32s exit code 1  test_webp_drawing_modes[file] test_webp_drawing_modes[memory] 
+R o5-no-bounds: Fatal Python error: Bus error Extension modules: kivy._metrics, kivy._clock, kivy.properties, kivy.weakproxy, kivy._event, kivy.graphics.buffer, kivy.graphics.cgl, kivy.graphics.vertex, kivy.graphics.transformation, img_imageio, kivy.core.image.img_imageio, kivy.core.image._img_sdl3, PIL._imaging, kivy.lib.thorvg._thorvg, kivy.graphics.context_instructions, kivy.graphics.context, kivy.graphics.stencil
+R o6-no-place:  8 failed, 32 passed, 39 deselected in 0.80s exit code 1  test_animated_image[file-webp] test_animated_image[memory-webp] test_transparent_frame[file-webp] test_transparent_frame[memory-webp] test_webp_drawing_modes[file] test_webp_drawing_modes[memory] test_webp_unknown_chunk[file] test_webp_unknown_chunk[memory] 
+R o7-old-place:  10 failed, 30 passed, 39 deselected in 0.44s exit code 1  test_animated_image[file-webp] test_animated_image[memory-webp] test_transparent_frame[file-webp] test_transparent_frame[memory-webp] test_webp_drawing_modes[file] test_webp_drawing_modes[memory] test_webp_color_profile[file] test_webp_color_profile[memory] test_webp_unknown_chunk[file] test_webp_unknown_chunk[memory] 
+R o8-no-padding:  2 failed, 38 passed, 39 deselected in 0.37s exit code 1  test_webp_unknown_chunk[file] test_webp_unknown_chunk[memory] 
+R o9-incomplete:  40 passed, 39 deselected in 0.28s exit code 0  
+R whole test_image.py: 72 passed, 7 skipped in 4.45s exit code 0 
+R whole test_image_provider.py: 61 passed, 23 skipped in 1.46s exit code 0 
+R whole test_imageloader.py: 4 failed, 6 passed in 8.79s exit code 1 
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_ImageLoaderImageIO - AssertionError: ImageLoaderImageIO: 2078 passed, 129 skipped, 1668 failed
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_ImageLoaderPIL - AssertionError: ImageLoaderPIL: 3628 passed, 123 skipped, 449 failed
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_ImageLoaderSDL3 - AssertionError: ImageLoaderSDL3: 2954 passed, 0 skipped, 266 failed
+R    FAILED kivy/tests/test_imageloader.py::ImageLoaderTestCase::test_missing_tests - AssertionError: False is not true : Missing ImageLoader test case: test_ImageLoaderThorvgSvg
+R lossless: the whole file the same with new and one, 6 frames
+R lossless, transparent: the whole file the same with new and one, 6 frames
+R lossy: the whole file the same with new and one, 6 frames
+R lossy, transparent: the whole file the same with new and one, 6 frames
+R new against one, 500 damaged files: {'the same': 483, 'the same beginning, then one has more': 16, 'different pictures': 1}
+R    the same beginning, then one has more: {'lossless: VP8L header': 1, 'lossless: size': 2, 'lossless: VP8L': 1, 'lossless: place': 1, 'lossless, transparent: place': 1, 'lossy: ALPH header': 1, 'lossy: VP8': 1, 'lossy: place': 1, 'lossy, transparent: VP8': 2, 'lossy, transparent: ALPH header': 1, 'lossy, transparent: VP8 header': 2, 'lossy, transparent: place': 1, 'lossy, transparent: size': 1}
+R    different pictures: {'lossless: VP8L': 1}
+R lossless: the whole file the same with new and webp, 6 frames
+R lossless, transparent: the whole file the same with new and webp, 6 frames
+R lossy: the whole file the same with new and webp, 6 frames
+R lossy, transparent: the whole file the same with new and webp, 6 frames
+R new against webp, 500 damaged files: {'the same': 332, 'the same beginning, then webp has more': 135, 'the same beginning, then webp has more, blank ones': 32, 'different pictures': 1}
+R    the same beginning, then webp has more: {'lossless: VP8L': 52, 'lossless: VP8L header': 1, 'lossless: size': 2, 'lossless: place': 1, 'lossless, transparent: VP8L': 41, 'lossless, transparent: place': 1, 'lossy: VP8': 8, 'lossy: ALPH': 6, 'lossy: ANIM': 1, 'lossy: ALPH header': 1, 'lossy: place': 1, 'lossy, transparent: ALPH': 6, 'lossy, transparent: VP8': 8, 'lossy, transparent: ALPH header': 2, 'lossy, transpa
+R    the same beginning, then webp has more, blank ones: {'lossless: VP8L': 5, 'lossless, transparent: VP8L': 20, 'lossy, transparent: ALPH': 5, 'lossy, transparent: VP8': 2}
+R    different pictures: {'lossless: VP8L': 1}
+R new opaque, no profile: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [69, 0, 1, 255, 75, 0, 1, 255]
+R new opaque, sRGB: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [69, 0, 1, 255, 75, 0, 1, 255]
+R new opaque, red and green swapped: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [0, 69, 1, 255, 0, 75, 1, 255]
+R new transparent, no profile: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [16, 0, 0, 60, 18, 0, 0, 60]
+R new transparent, sRGB: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [16, 0, 0, 60, 18, 0, 0, 60]
+R new transparent, red and green swapped: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [0, 16, 0, 60, 0, 18, 0, 60]
+R new unknown chunks done
+R new garbage after the end: True
+R new lossless: 4334 bytes, 5 frames; cut off everywhere: {'ValueError': 723}
+R new lossless, transparent: 4270 bytes, 5 frames; cut off everywhere: {'ValueError': 712}
+R new lossy: 2308 bytes, 5 frames; cut off everywhere: {'ValueError': 770}
+R new lossy, transparent: 2916 bytes, 5 frames; cut off everywhere: {'ValueError': 729}
+R new with EXIF and XMP: chunks [b'EXIF', b'XMP ', b'ICCP'] flags 0x3e the same frames: True
+R one opaque, no profile: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [69, 0, 1, 255, 75, 0, 1, 255]
+R one opaque, sRGB: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [69, 0, 1, 255, 75, 0, 1, 255]
+R one opaque, red and green swapped: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [0, 69, 1, 255, 0, 75, 1, 255]
+R one transparent, no profile: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [16, 0, 0, 60, 18, 0, 0, 60]
+R one transparent, sRGB: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [16, 0, 0, 60, 18, 0, 0, 60]
+R one transparent, red and green swapped: 5 frames, largest difference to still images [0, 0, 0, 0, 0] first pixels [0, 16, 0, 60, 0, 18, 0, 60]
+R one unknown chunks done
+R one garbage after the end: True
+R one lossless: 4334 bytes, 5 frames; cut off everywhere: {'ValueError': 145, '1 frames': 140, '2 frames': 145, '3 frames': 145, '4 frames': 148}
+R one lossless, transparent: 4270 bytes, 5 frames; cut off everywhere: {'ValueError': 149, '1 frames': 142, '2 frames': 138, '3 frames': 144, '4 frames': 139}
+R one lossy: 2308 bytes, 5 frames; cut off everywhere: {'ValueError': 166, '1 frames': 147, '2 frames': 145, '3 frames': 154, '4 frames': 158}
+R one lossy, transparent: 2916 bytes, 5 frames; cut off everywhere: {'ValueError': 150, '1 frames': 136, '2 frames': 134, '3 frames': 148, '4 frames': 161}
+R one with EXIF and XMP: chunks [b'EXIF', b'XMP ', b'ICCP'] flags 0x3e the same frames: True
+R new webp files made by hand, lossless: 0 of 240 with another number of frames; largest difference to my own drawing, frames: {'0': 765, '1-3': 191}
+R new webp files made by hand, lossy: 0 of 240 with another number of frames; 
+R new pics/clear.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/opaque.webp                     8 frames, Pillow 8; as Pillow; from memory the same
+R new pics/s-semi.webp                     1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R new pics/s.webp                          1 frames, Pillow 1; as Pillow; from memory the same
+R new pics/semi.webp                       8 frames, Pillow 8; 0 of 8 frames as Pillow; from memory the same
+R new pics/small.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R new cut off webp (4190 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: ValueError, 70%: ValueError, 90%: ValueError, 90%: ValueError, 98%: ValueError, 98%: ValueError, 100%: 6, 100%: 6
+R new one wrong byte in webp, 300 times: {'ValueError': 88, 'all frames, none blank': 191, 'fewer frames, none blank': 21}
+R new cut off webp (1518 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: ValueError, 70%: ValueError, 90%: ValueError, 90%: ValueError, 98%: ValueError, 98%: ValueError, 100%: 6, 100%: 6
+R new one wrong byte in webp, 300 times: {'ValueError': 38, 'all frames, none blank': 244, 'fewer frames, none blank': 18}
+R webp webp files made by hand, lossless: 0 of 240 with another number of frames; largest difference to my own drawing, frames: {'0': 790, '1-3': 166}
+R webp webp files made by hand, lossy: 0 of 240 with another number of frames; 
+R webp pics/big.gif                         60 frames, Pillow 60; as Pillow; from memory the same
+R webp pics/clear-d0b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R webp pics/clear-d1.gif                    8 frames, Pillow 8; as Pillow; from memory the same
+R webp pics/clear-d1b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R webp pics/clear-d2.gif                    8 frames, Pillow 8; as Pillow; from memory the same
+R webp pics/clear-d2b1.png                  1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R webp pics/clear-d3.gif                    8 frames, Pillow 8; as Pillow; from memory the same
+R webp pics/clear.png                       1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R webp pics/clear.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R webp pics/opaque.avif                     1 frames, Pillow 8; 0 of 1 frames as Pillow; from memory the same
+R webp pics/opaque.gif                      8 frames, Pillow 8; as Pillow; from memory the same
+R webp pics/opaque.png                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R webp pics/opaque.webp                     8 frames, Pillow 8; as Pillow; from memory the same
+R webp pics/pages.tiff                      1 frames, Pillow 8; 1 of 1 frames as Pillow; from memory the same
+R webp pics/s-l.png                         1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s-rgb.png                       1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s-rgba.png                      1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s-semi.png                      1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R webp pics/s-semi.webp                     1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R webp pics/s.bmp                           1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s.gif                           1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s.icns                          1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s.ico                           1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s.jpg                           1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R webp pics/s.tiff                          1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/s.webp                          1 frames, Pillow 1; as Pillow; from memory the same
+R webp pics/semi.png                        1 frames, Pillow 8; 0 of 1 frames as Pillow; from memory the same
+R webp pics/semi.webp                       8 frames, Pillow 8; 0 of 8 frames as Pillow; from memory the same
+R webp pics/small.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R webp kivy-image-loading.gif               8 frames, Pillow 8; as Pillow; from memory the same
+R webp kivy-simple_cv_joint_animated.gif    22 frames, Pillow 22; as Pillow; from memory the same
+R webp cut off gif (8832 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: 2, 70%: 2, 90%: 4, 90%: 4, 98%: 5, 98%: 5, 100%: 6, 100%: 6
+R webp one wrong byte in gif, 300 times: {'all frames, none blank': 297, 'all frames, some blank': 1, 'fewer frames, none blank': 2}
+R webp cut off webp (4190 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: ValueError, 70%: ValueError, 90%: 2, 90%: 2, 98%: 5, 98%: 5, 100%: 6, 100%: 6
+R webp one wrong byte in webp, 300 times: {'ValueError': 3, 'all frames, none blank': 271, 'all frames, some blank': 16, 'fewer frames, none blank': 10}
+R webp cut off webp (1518 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: 1, 30%: 1, 50%: 3, 50%: 3, 70%: 4, 70%: 4, 90%: 4, 90%: 4, 98%: 5, 98%: 5, 100%: 6, 100%: 6
+R webp one wrong byte in webp, 300 times: {'ValueError': 5, 'all frames, none blank': 262, 'fewer frames, none blank': 33}
+R one webp files made by hand, lossless: 0 of 240 with another number of frames; largest difference to my own drawing, frames: {'0': 790, '1-3': 166}
+R one webp files made by hand, lossy: 0 of 240 with another number of frames; 
+R one pics/clear.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R one pics/opaque.webp                     8 frames, Pillow 8; as Pillow; from memory the same
+R one pics/s-semi.webp                     1 frames, Pillow 1; 0 of 1 frames as Pillow; from memory the same
+R one pics/s.webp                          1 frames, Pillow 1; as Pillow; from memory the same
+R one pics/semi.webp                       8 frames, Pillow 8; 0 of 8 frames as Pillow; from memory the same
+R one pics/small.webp                      8 frames, Pillow 8; as Pillow; from memory the same
+R one cut off webp (4190 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: ValueError, 30%: ValueError, 50%: ValueError, 50%: ValueError, 70%: ValueError, 70%: ValueError, 90%: 2, 90%: 2, 98%: 5, 98%: 5, 100%: 6, 100%: 6
+R one one wrong byte in webp, 300 times: {'ValueError': 78, 'all frames, none blank': 191, 'fewer frames, none blank': 31}
+R one cut off webp (1518 bytes, 6 frames), file and memory: 0%: ValueError, 0%: ValueError, 10%: ValueError, 10%: ValueError, 30%: 1, 30%: 1, 50%: 3, 50%: 3, 70%: 4, 70%: 4, 90%: 4, 90%: 4, 98%: 5, 98%: 5, 100%: 6, 100%: 6
+R one one wrong byte in webp, 300 times: {'ValueError': 11, 'all frames, none blank': 244, 'fewer frames, none blank': 45}
+R webp against new .json largest difference per frame: {'0': 174}
+R webp against new -webps.json largest difference per frame: {'0': 1531, '1': 224, '2-3': 157}
+R one against new .json largest difference per frame: {'0': 174}
+R one against new -webps.json largest difference per frame: {'0': 1531, '1': 224, '2-3': 157}
+R one webp video-like, 15 frames of 480x270 (61 KB) | ImageIO 15 frames 26 ms PIL 15 frames 11 ms | largest difference 0
+R one webp video-like, 30 frames of 480x270 (123 KB) | ImageIO 30 frames 64 ms PIL 30 frames 20 ms | largest difference 0
+R one webp video-like, 60 frames of 480x270 (251 KB) | ImageIO 60 frames 116 ms PIL 60 frames 50 ms | largest difference 0
+R one webp video-like, 120 frames of 480x270 (494 KB) | ImageIO 120 frames 237 ms PIL 120 frames 103 ms | largest difference 0
+R one webp sticker, 30 frames of 512x512 (201 KB) | ImageIO 30 frames 40 ms PIL 30 frames 24 ms | largest difference 0
+R one webp sticker, 90 frames of 512x512 (605 KB) | ImageIO 90 frames 123 ms PIL 90 frames 76 ms | largest difference 0
+R webp webp video-like, 15 frames of 480x270 (61 KB) | ImageIO 15 frames 28 ms PIL 15 frames 10 ms | largest difference 0
+R webp webp video-like, 30 frames of 480x270 (123 KB) | ImageIO 30 frames 58 ms PIL 30 frames 22 ms | largest difference 0
+R webp webp video-like, 60 frames of 480x270 (251 KB) | ImageIO 60 frames 109 ms PIL 60 frames 56 ms | largest difference 0
+R webp webp video-like, 120 frames of 480x270 (494 KB) | ImageIO 120 frames 215 ms PIL 120 frames 128 ms | largest difference 0
+R webp webp sticker, 30 frames of 512x512 (201 KB) | ImageIO 30 frames 37 ms PIL 30 frames 23 ms | largest difference 0
+R webp webp sticker, 90 frames of 512x512 (605 KB) | ImageIO 90 frames 170 ms PIL 90 frames 89 ms | largest difference 0
+R one webp video-like, 15 frames of 480x270 (61 KB) | ImageIO 15 frames 24 ms PIL 15 frames 11 ms | largest difference 0
+R one webp video-like, 30 frames of 480x270 (123 KB) | ImageIO 30 frames 52 ms PIL 30 frames 20 ms | largest difference 0
+R one webp video-like, 60 frames of 480x270 (251 KB) | ImageIO 60 frames 118 ms PIL 60 frames 51 ms | largest difference 0
+R one webp video-like, 120 frames of 480x270 (494 KB) | ImageIO 120 frames 251 ms PIL 120 frames 104 ms | largest difference 0
+R one webp sticker, 30 frames of 512x512 (201 KB) | ImageIO 30 frames 52 ms PIL 30 frames 26 ms | largest difference 0
+R one webp sticker, 90 frames of 512x512 (605 KB) | ImageIO 90 frames 135 ms PIL 90 frames 84 ms | largest difference 0
+R webp webp video-like, 15 frames of 480x270 (61 KB) | ImageIO 15 frames 24 ms PIL 15 frames 11 ms | largest difference 0
+R webp webp video-like, 30 frames of 480x270 (123 KB) | ImageIO 30 frames 44 ms PIL 30 frames 24 ms | largest difference 0
+R webp webp video-like, 60 frames of 480x270 (251 KB) | ImageIO 60 frames 112 ms PIL 60 frames 56 ms | largest difference 0
+R webp webp video-like, 120 frames of 480x270 (494 KB) | ImageIO 120 frames 185 ms PIL 120 frames 103 ms | largest difference 0
+R webp webp sticker, 30 frames of 512x512 (201 KB) | ImageIO 30 frames 44 ms PIL 30 frames 27 ms | largest difference 0
+R webp webp sticker, 90 frames of 512x512 (605 KB) | ImageIO 90 frames 146 ms PIL 90 frames 83 ms | largest difference 0
+R one loading webp in a thread (120 frames, 64 ms) with ImageIO: the main thread waited at most 8 ms
+R one loading webp in a thread (120 frames, 70 ms) with PIL: the main thread waited at most 8 ms
+R one memory: webp from file in the main thread, 2000 more loads: +1.9 MB
+R one memory: webp from file in the thread thread, 2000 more loads: +0.1 MB
+R one memory: webp from memory in the main thread, 2000 more loads: +0.0 MB
+R one memory: webp from memory in the thread thread, 2000 more loads: +0.0 MB
+R one six threads at once: 22980 loads, 0 wrong []

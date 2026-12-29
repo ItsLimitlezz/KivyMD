@@ -1,4 +1,3 @@
 logs/
-probe*.txt
-wait.sh
-__pycache__/
+res*.txt
+res*.log
