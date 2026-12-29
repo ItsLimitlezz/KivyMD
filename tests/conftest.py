@@ -1,6 +1,8 @@
 # use the loader built from our branch as Kivy's "imageio" provider
 import os
 os.environ.update(KIVY_NO_ARGS='1', KIVY_GL_BACKEND='mock', KIVY_LOG_MODE='PYTHON')
+from kivy.config import Config
+Config.adddefaultsection('image'); Config.setdefault('image', 'max_animation_size', '256')  # the nightly doesn't have the option yet
 import kivy.core.image
 import kivyimageio.img_imageio
 from kivy.core.image import ImageLoader
